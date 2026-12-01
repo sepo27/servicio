@@ -3,9 +3,9 @@ import express from 'express';
 type ExpressRequestMock = express.Request & {};
 
 type ExpressResponseMock = express.Response & {
-  status: jest.Mock;
-  set: jest.Mock;
-  send: jest.Mock;
+  status: jest.Mock
+  set: jest.Mock
+  send: jest.Mock
 };
 
 interface ExpressMock {

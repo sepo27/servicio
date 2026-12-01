@@ -1,6 +1,7 @@
 import js from "@eslint/js";
 import tseslint from "@typescript-eslint/parser";
 import tsPlugin from "@typescript-eslint/eslint-plugin";
+import stylistic from "@stylistic/eslint-plugin";
 import globals from "globals";
 
 export default [
@@ -8,6 +9,7 @@ export default [
   {
     plugins: {
       "@typescript-eslint": tsPlugin,
+      "@stylistic": stylistic,
     },
   },
   {
@@ -21,6 +23,10 @@ export default [
     rules: {
       // Style — minimalistic, Airbnb-inspired
       "@typescript-eslint/no-unused-vars": ["error", { vars: "all", args: "after-used", argsIgnorePattern: "^_", varsIgnorePattern: "^_" }],
+      "@stylistic/member-delimiter-style": ["error", {
+        multiline: { delimiter: "none", requireLast: false },
+        singleline: { delimiter: "semi", requireLast: false },
+      }],
       "no-var": "error",
       "prefer-const": "error",
       "no-unused-vars": "off",
