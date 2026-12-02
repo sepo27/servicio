@@ -1,18 +1,6 @@
 import express from 'express';
-
-type ExpressRequestMock = express.Request & {};
-
-type ExpressResponseMock = express.Response & {
-  status: jest.Mock
-  set: jest.Mock
-  send: jest.Mock
-};
-
-interface ExpressMock {
-  get req(): ExpressRequestMock
-  get res(): ExpressResponseMock
-  get next(): express.NextFunction
-}
+import { ExpressMock, ExpressRequestMock, ExpressResponseMock, ExpressRoutableMock } from './types.js';
+import { ExpressRouterMethod } from '../../lib/express/types.js';
 
 export class TMock {
   /*** Public ***/
@@ -34,6 +22,12 @@ export class TMock {
       get next(): express.NextFunction {
         return tmock.getMock('express.next', () => jest.fn());
       },
+      get routable(): ExpressRoutableMock {
+        const mock = Object.values(ExpressRouterMethod).reduce((acc, method) => Object.assign(acc, {
+          [method]: jest.fn(),
+        }), {});
+        return tmock.makeStructMock('express.routable', mock) as ExpressRoutableMock;
+      },
     };
   }
 
@@ -45,6 +39,16 @@ export class TMock {
   /*** Private ***/
 
   private mockCache: Record<string, jest.Mock> = {};
+
+  private makeStructMock(key: string, struct: Record<string, jest.Mock>) {
+    const self = this;
+    return Object.keys(struct).reduce((acc, prop) => Object.defineProperty(acc, prop, {
+      get() {
+        const propKey = [key, prop].join('.');
+        return self.getMock(propKey, () => struct[prop]);
+      },
+    }), {});
+  }
 
   private getMock(key: string, factory: () => jest.Mock): jest.Mock {
     if (key in this.mockCache) {

@@ -1,6 +1,7 @@
+import express from 'express';
 import { RouteEndpoint, RouteEndpointStruct, RouteHandler } from './types.js';
 import { isObj } from '../lib/common/isType.js';
-import { HttpMethod } from '../lib/http-meta/index.js';
+import { HttpMethod, HttpResponse } from '../lib/http-meta/index.js';
 
 const
   httpMethodsList = Object.values(HttpMethod).join('|'),
@@ -17,7 +18,38 @@ export class Route {
   public readonly endpoint: RouteEndpointStruct;
   public readonly handler: RouteHandler;
 
+  /**
+   * Wraps router handler with express request handler.
+   * Not meant to be used by consumer.
+   * "Service" method only.
+   */
+  getRequestHandler(): express.RequestHandler {
+    if (this.requestHandler) {
+      return this.requestHandler;
+    }
+
+    this.requestHandler = async (req: express.Request, res: express.Response) => {
+      const
+        handlerRes: HttpResponse = await this.handler(req),
+        sendArgs = [];
+
+      if (handlerRes.headers) {
+        res.set(handlerRes.headers);
+      }
+
+      if (handlerRes.body) {
+        sendArgs.push(handlerRes.body);
+      }
+
+      res.status(handlerRes.status).send(...sendArgs);
+    };
+
+    return this.requestHandler;
+  }
+
   /*** Private ***/
+
+  private requestHandler: express.RequestHandler | null = null;
 
   private parseEndpoint(endpoint: RouteEndpoint): RouteEndpointStruct {
     if (isObj(endpoint)) {
