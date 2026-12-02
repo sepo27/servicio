@@ -32,7 +32,8 @@ For example, with `NodeNext`, follow the project's relative-import extension con
 
 5. Create the file at the chosen path.  
 Do not silently overwrite an existing file.  
-Ask before replacing it unless the request explicitly authorizes that.
+Ask before replacing it unless the request explicitly authorizes that.  
+Add new line at the end of file if applicable right away to avoid fixing later with esint.
 
 6. Run checks
     - eslint: `pnpm run lint:base <file>`
