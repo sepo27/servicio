@@ -1,1 +1,1 @@
-export { TMock } from './mock/TMock.js';
+export * from './tbench/index.js';
