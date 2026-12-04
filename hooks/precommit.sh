@@ -28,7 +28,7 @@ grepFiles() {
 }
 
 grepSrcFiles() {
-  grepFiles "^src/.*\.($1)$"
+  grepFiles "^src/.*\.($1)$" | grep -vE '(^|/)[^/]*\.bak/'
 }
 
 ### Main ###

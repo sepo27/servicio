@@ -2,15 +2,15 @@
 
 **! ACTIVE DEVELOPMENT !**
 
-# Purpose
+# What
 
 Backend Service Frame.  
-*(Based on express JS)*
+*(Extension of express JS)*
 
 **Features:**
 - lightweight *(as express JS itself)*
 - reusable routes abstraction
-- returnable http response (from route handler)
+- simplified router actions (with returning responses)
 
 # Quick Start
 
@@ -23,11 +23,11 @@ pnpm install @sepo27/servicio
 
 Use
 ```typescript
-import { Route, servicio, HttpStatus, SuccessResponse } from '@sepo27/servicio';
+import { svc, HttpStatus, SuccessResponse } from '@sepo27/servicio';
 
-const app = servicio();
+const app: svc.App = svc.app();
 
-const fooRoute = new Route('GET /foo', () => {
+app.useRoute('GET /foo', () => {
   return new SuccessResponse({
     status: HttpStatus.OK,
     body: {
@@ -36,8 +36,6 @@ const fooRoute = new Route('GET /foo', () => {
   });
 });
 
-app.useRoute(fooRoute);
-
 app.listen(3000, () => {
   console.log('=== Servicio listening on port 3000');
 });
@@ -45,9 +43,72 @@ app.listen(3000, () => {
 
 # Usage
 
+## Common cases
+
+Reusable routes
+
+```typescript
+import { svc, SuccessResponse } from '@sepo27/servicio';
+
+const app: svc.App = svc.app()
+
+const fooRoute: svc.Route = svc.route('GET /foo', () => new SuccessResponse())
+
+app.useRoute(fooRoute)
+```
+
+Router
+
+```typescript
+import { svc, SuccessResponse, HttpStatus } from '@sepo27/servicio';
+
+const app: svc.App = svc.app()
+
+const router: svc.Router = svc.router('/foo')
+router.useRoute('GET /', () => new SuccessResponse({
+  status: HttpStatus.OK,
+  body: {
+    items: ['foo'],
+  },
+}))
+
+app.useRouter(router)
+```
+
+Nested Router
+
+```typescript
+import { svc, SuccessResponse, HttpStatus } from '@sepo27/servicio';
+
+const app: svc.App = svc.app()
+
+const router: svc.Router = svc.router('/foo')
+router.useRoute('GET /', () => new SuccessResponse({
+  status: HttpStatus.OK,
+  body: {
+    items: ['foo'],
+  },
+}))
+
+const fooItemsRouter: svc.Router = svc.router('/:id/items')
+fooItemsRouter.useRoute('GET /', () => new SuccessResponse({
+  status: HttpStatus.OK,
+  body: {
+    items: ['bar']
+  },
+}))
+
+router.useRouter(fooItemsRouter)
+
+app.useRouter(router)
+```
+
+**:warning: A bug is present where path params are missing in nested routers' actions / handlers**  
+**:warning: Presently "mixin" objects' methods (`App` / `Router`) do not support chaining**
+
 ## Express JS wrapper
 
-`servicio()` factory returns an object which is a combined instance of `Express` and `ServicioApp` classes.  
+`svc.app()` factory returns an object instance "mixin" of `AppX` and `Express` classes.  
 So all express functionality is preserved as is.
 
 ## Http Meta
@@ -63,7 +124,7 @@ If instance of `HttpError` is thrown with optional `headers` it will be caught &
 However, body isn't handled by default.  
 Use servicio default error handler instead to fully support `HttpError`s:
 ```typescript
-const app = servicio();
+const app = svc.app();
 
 // Add routes here ...
 

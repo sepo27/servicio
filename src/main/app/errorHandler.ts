@@ -1,5 +1,5 @@
 import express from 'express';
-import { HttpError } from '../lib/http-meta/index.js';
+import { HttpError } from '../../lib/http-meta/index.js';
 
 /**
  * Default error handler to send errors from HttpError instances.

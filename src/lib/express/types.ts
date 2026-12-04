@@ -1,6 +1,6 @@
 export type ExpressPathParams = string | RegExp | Array<string | RegExp>;
 
-export enum ExpressRouterMethod {
+export enum ExpressMethod {
   // ACL = 'acl',
   // BIND = 'bind',
   // CHECKOUT = 'checkout',

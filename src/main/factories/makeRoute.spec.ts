@@ -1,0 +1,34 @@
+import { HttpMethod, SuccessResponse } from '../../lib/http-meta/index.js';
+import { Route } from '../routing/Route.js';
+import type { RouteAction, RouteEndpoint } from '../types.js';
+import { makeRoute } from './makeRoute.js';
+
+jest.mock('../routing/Route.js', () => ({ Route: jest.fn() }));
+
+describe('makeRoute()', () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
+
+  it('calls the Route constructor with an endpoint object and action', () => {
+    const
+      endpoint: RouteEndpoint = { method: HttpMethod.GET, path: '/foo' },
+      action: RouteAction = () => new SuccessResponse();
+
+    makeRoute(endpoint, action);
+
+    expect(Route).toHaveBeenCalledTimes(1);
+    expect(Route).toHaveBeenCalledWith(endpoint, action);
+  });
+
+  it('calls the Route constructor with a string endpoint and action', () => {
+    const
+      action: RouteAction = () => new SuccessResponse(),
+      endpoint = 'POST /foo';
+
+    makeRoute(endpoint, action);
+
+    expect(Route).toHaveBeenCalledTimes(1);
+    expect(Route).toHaveBeenCalledWith(endpoint, action);
+  });
+});

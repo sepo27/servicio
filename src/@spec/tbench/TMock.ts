@@ -1,6 +1,6 @@
 import express from 'express';
 import { ExpressMock, ExpressRequestMock, ExpressResponseMock, ExpressRoutableMock } from './types.js';
-import { ExpressRouterMethod } from '../../lib/express/types.js';
+import { ExpressMethod } from '../../lib/express/types.js';
 
 export class TMock {
   /*** Public ***/
@@ -22,11 +22,11 @@ export class TMock {
       get next(): express.NextFunction {
         return tmock.getMock('express.next', () => jest.fn());
       },
-      get routable(): ExpressRoutableMock {
-        const mock = Object.values(ExpressRouterMethod).reduce((acc, method) => Object.assign(acc, {
+      getRoutable(key: string = 'express.routable'): ExpressRoutableMock {
+        const mock = Object.values(ExpressMethod).reduce((acc, method) => Object.assign(acc, {
           [method]: jest.fn(),
         }), {});
-        return tmock.makeStructMock('express.routable', mock) as ExpressRoutableMock;
+        return tmock.makeStructMock(key, mock) as ExpressRoutableMock;
       },
     };
   }
