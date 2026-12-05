@@ -6,7 +6,7 @@
 # What
 
 Servicio - backend service framework.  
-*(Extension of express JS)*
+*(Extension over [express](https://www.npmjs.com/package/express))*
 
 **Features:**
 - lightweight *(as express JS itself)*
