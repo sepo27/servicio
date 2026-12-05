@@ -1,6 +1,7 @@
 # Status
 
-**:warning: ACTIVE DEVELOPMENT :warning:**
+**:warning: ACTIVE DEVELOPMENT :warning:**  
+*(MINOR version bumps may be actually MAJOR)*
 
 # What
 
