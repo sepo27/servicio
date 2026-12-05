@@ -90,7 +90,7 @@ router.useRoute('GET /', () => new SuccessResponse({
   },
 }))
 
-const fooItemsRouter: svc.Router = svc.router('/:id/items')
+const fooItemsRouter: svc.Router = svc.router('/:id/items', { mergeParams: true })
 fooItemsRouter.useRoute('GET /', () => new SuccessResponse({
   status: HttpStatus.OK,
   body: {
@@ -103,8 +103,9 @@ router.useRouter(fooItemsRouter)
 app.useRouter(router)
 ```
 
-**:warning: A bug is present where path params are missing in nested routers' actions / handlers**  
-**:warning: Presently "mixin" objects' methods (`App` / `Router`) do not support chaining**
+*:information_source: Mind `mergeParams` option to handle params in sub-routers (see [here](https://expressjs.com/en/5x/guide/routing/#expressrouter))*  
+
+:information_source: Servicio does not currently support chainable methods (due to mixin proxy complexity) 
 
 ## Express JS wrapper
 

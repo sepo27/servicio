@@ -23,13 +23,25 @@ describe('makeRouter()', () => {
       router = {} as ReturnType<typeof makeRouter>;
 
     const
-      expressRouterMock = jest.spyOn(express, 'Router').mockReturnValue(irouter),
+      expressRouterFactoryMock = jest.spyOn(express, 'Router').mockReturnValue(irouter),
       mixinProxyMock = jest.spyOn(mixinProxyModule, 'mixinProxy').mockReturnValue(router);
 
     expect(makeRouter(path)).toBe(router);
-    expect(expressRouterMock).toHaveBeenCalledTimes(1);
+    expect(expressRouterFactoryMock).toHaveBeenCalledTimes(1);
     expect(mixinProxyMock).toHaveBeenCalledTimes(1);
     expect(mixinProxyMock).toHaveBeenCalledWith(expect.any(RouterX), irouter);
     expect(mixinProxyMock).toHaveBeenCalledWith(expect.objectContaining({ path }), irouter);
+  });
+
+  it('creates a router without options', () => {
+    const opts: express.RouterOptions = { mergeParams: true };
+
+    const expressRouterFactoryMock = jest.spyOn(express, 'Router');
+    jest.spyOn(mixinProxyModule, 'mixinProxy');
+
+    makeRouter('/foo', opts);
+
+    expect(expressRouterFactoryMock).toHaveBeenCalledTimes(1);
+    expect(expressRouterFactoryMock).toHaveBeenCalledWith(opts);
   });
 });

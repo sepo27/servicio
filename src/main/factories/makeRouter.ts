@@ -3,7 +3,7 @@ import { RouterX } from '../routing/RouterX.js';
 import type { Router } from '../routing/Router.js';
 import { mixinProxy } from './mixinProxy.js';
 
-export const makeRouter = (path: string): Router => {
-  const irouter = express.Router();
+export const makeRouter = (path: string, options?: express.RouterOptions): Router => {
+  const irouter = express.Router(options);
   return mixinProxy(new RouterX(path, irouter), irouter);
 };
