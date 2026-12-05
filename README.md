@@ -15,21 +15,24 @@
 
 # Quick Start
 
-Install
+**Install**
 ```shell
 pnpm install @sepo27/servicio
 
 # MIND to install peer dependencies as well (i.e. Express JS) !
 ```
 
-Use
+**Use**
 ```typescript
 import { svc, HttpStatus, SuccessResponse } from '@sepo27/servicio';
 
+// svc.App is a "mixin" of servicio `AppX` class & express.Express
 const app: svc.App = svc.app();
 
-app.use(...); // Use whatever used with express app itself
+// Use whatever used with express app itself
+app.use(...);
 
+// Inline route usage
 app.useRoute('GET /foo', () => {
   return new SuccessResponse({
     status: HttpStatus.OK,
@@ -39,6 +42,7 @@ app.useRoute('GET /foo', () => {
   });
 });
 
+// Express app listen logic
 app.listen(3000, () => {
   console.log('=== Servicio listening on port 3000');
 });
@@ -67,7 +71,9 @@ import { svc, SuccessResponse, HttpStatus } from '@sepo27/servicio';
 
 const app: svc.App = svc.app()
 
+// svc.Router is a "mixin" of servicio `RouterX` & express.Router
 const router: svc.Router = svc.router('/foo')
+
 router.useRoute('GET /', () => new SuccessResponse({
   status: HttpStatus.OK,
   body: {
@@ -75,7 +81,8 @@ router.useRoute('GET /', () => new SuccessResponse({
   },
 }))
 
-router.use(...) // Use whaever used with express Router
+// Use whaever used with express Router
+router.use(...)
 
 app.useRouter(router)
 ```
@@ -98,10 +105,12 @@ router.useRoute('GET /', () => new SuccessResponse({
   },
 }))
 
-router.use(...) // Use whaever used with express Router
+// Use whaever used with express Router
+router.use(...)
 
 // Child Router
 
+// Mind to add `mergeParams` option to merge parent params (see note below)
 const fooItemsRouter: svc.Router = svc.router('/:id/items', { mergeParams: true })
 
 fooItemsRouter.useRoute('GET /', () => new SuccessResponse({
@@ -111,7 +120,8 @@ fooItemsRouter.useRoute('GET /', () => new SuccessResponse({
   },
 }))
 
-fooItemsRouter.use(...) // Use whaever used with express Router
+// Use whaever used with express Router
+fooItemsRouter.use(...)
 
 router.useRouter(fooItemsRouter)
 
@@ -120,24 +130,25 @@ app.useRouter(router)
 
 *:information_source: Mind `mergeParams` option to handle params in sub-routers (see [here](https://expressjs.com/en/5x/guide/routing/#expressrouter))*  
 
-:information_source: Servicio does not currently support chainable methods (due to mixin proxy complexity) 
+*:information_source: Servicio does not currently support chainable methods (due to mixin proxy complexity)*
 
-## Express JS wrapper
+## Express wrappers
 
-`svc.app()` factory returns an object instance "mixin" of `AppX` and `Express` classes.  
-So all express functionality is preserved as is.
+Both `svc.app()` and `svc.router()` are factories returning "mixin" objects with `express.Express` and `express.Router` respectively.  
+Implemented using Javascript `Proxy` solution.  
+Currently has limitations *(i.e. absence of chainable methods)*.
 
 ## Http Meta
 
-A library (exported from `servicio` itself) exposing HTTP meta interfaces (HTTP method, status codes, response classes etc).  
+A library *(re-exported from `servicio`)* exposing HTTP meta interfaces (HTTP method, status codes, response classes etc).  
 See respective Typescript definitions.
 
 ## Error handling
 
 [Express error handling](https://expressjs.com/en/5x/guide/error-handling/) is supported out of the box.  
-Also, `HttpError` and its derivative classes can be used to quickly throw respective errors from handlers (see `BadRequestError`, etc (re)exports from `http-meta` library).  
+Also, `HttpError` and its derivative classes can be used to quickly throw respective errors from route actions *(see `BadRequestError`, etc (re)exports from `http-meta` library)*.  
 If instance of `HttpError` is thrown with optional `headers` it will be caught & handled by [express default error handler](https://expressjs.com/en/5x/guide/error-handling/#the-default-error-handler).  
-However, body isn't handled by default.  
+*However*, body isn't handled by default.  
 Use servicio default error handler instead to fully support `HttpError`s:
 ```typescript
 const app = svc.app();
