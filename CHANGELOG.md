@@ -1,3 +1,13 @@
+## 0.5.0 (2026-12-05)
+
+* refaactor: Refactor complete approach to use namespace solution ([4006cd3](https://github.com/sepo27/servicio/commit/4006cd3))
+* feat: Setup Router logic ([1e90ae4](https://github.com/sepo27/servicio/commit/1e90ae4))
+* feat: Add Router support ([7d15d8b](https://github.com/sepo27/servicio/commit/7d15d8b))
+* chore(agents): Add TBench agent skills ([5fc23b4](https://github.com/sepo27/servicio/commit/5fc23b4))
+* chore: Setup basic agent skills ([23f50bb](https://github.com/sepo27/servicio/commit/23f50bb))
+* chore: Add eslint rule to omit interface delimiters ([1d3b2f9](https://github.com/sepo27/servicio/commit/1d3b2f9))
+* test: Reorg spec tbench ([fc0b007](https://github.com/sepo27/servicio/commit/fc0b007))
+
 ## 0.4.0 (2026-11-26)
 
 * feat: Refactor addRoute() to useRoute() ([3258451](https://github.com/sepo27/servicio/commit/3258451))
