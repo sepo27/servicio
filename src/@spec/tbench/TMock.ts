@@ -2,6 +2,9 @@ import express from 'express';
 import { ExpressMock, ExpressRequestMock, ExpressResponseMock, ExpressRoutableMock } from './types.js';
 import { ExpressMethod } from '../../lib/express/types.js';
 
+/**
+ * Test Bench common mocks.
+ */
 export class TMock {
   /*** Public ***/
 
@@ -12,6 +15,7 @@ export class TMock {
       get req(): ExpressRequestMock {
         return {} as unknown as ExpressRequestMock;
       },
+
       get res(): ExpressResponseMock {
         return {
           status: jest.fn().mockReturnThis(),
@@ -19,10 +23,12 @@ export class TMock {
           send: jest.fn().mockReturnThis(),
         } as unknown as ExpressResponseMock;
       },
+
       get next(): express.NextFunction {
         return tmock.getMock('express.next', () => jest.fn());
       },
-      getRoutable(key: string = 'express.routable'): ExpressRoutableMock {
+
+      getIRouter(key: string = 'express.routable'): ExpressRoutableMock {
         const mock = Object.values(ExpressMethod).reduce((acc, method) => Object.assign(acc, {
           [method]: jest.fn(),
         }), {});

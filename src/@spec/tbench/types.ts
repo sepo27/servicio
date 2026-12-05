@@ -15,5 +15,5 @@ export interface ExpressMock {
   get req(): ExpressRequestMock
   get res(): ExpressResponseMock
   get next(): express.NextFunction
-  getRoutable(key?: string): ExpressRoutableMock
+  getIRouter(key?: string): ExpressRoutableMock
 }

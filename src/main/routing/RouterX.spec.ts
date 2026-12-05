@@ -13,7 +13,7 @@ describe('RouterX', () => {
   });
 
   it('exposes its path', () => {
-    const router = new RouterX('/foo', bench.mock.express.getRoutable());
+    const router = new RouterX('/foo', bench.mock.express.getIRouter());
     expect(router.path).toBe('/foo');
   });
 });

@@ -1,5 +1,9 @@
 import { TMock } from './TMock.js';
 
+/**
+ * Test Bench.
+ * Holds reusable: mocks, assertions, tests, etc.
+ */
 export class TBench {
   constructor() {
     this.mock = new TMock();

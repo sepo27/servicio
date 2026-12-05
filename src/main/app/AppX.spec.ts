@@ -16,7 +16,7 @@ describe('AppX', () => {
 
   it('useErrorHandler() registers the default error handler', () => {
     const
-      expressApp = bench.mock.express.getRoutable('app') as unknown as express.Express,
+      expressApp = bench.mock.express.getIRouter('app') as unknown as express.Express,
       app = new AppX(expressApp);
 
     expect(app.useErrorHandler()).toBe(app);

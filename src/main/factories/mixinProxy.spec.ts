@@ -16,7 +16,7 @@ describe('mixinProxy()', () => {
 
   it('prioritizes routable properties and binds methods to their owning objects', () => {
     const
-      irouterMock = bench.mock.express.getRoutable(),
+      irouterMock = bench.mock.express.getIRouter(),
       routable = new RouterX('/foo', irouterMock);
 
     irouterMock.use.mockReturnValue('bar');
@@ -51,7 +51,7 @@ describe('mixinProxy()', () => {
 
   it('checks properties on both objects', () => {
     const
-      irouterMock = bench.mock.express.getRoutable(),
+      irouterMock = bench.mock.express.getIRouter(),
       routable = new RouterX('/foo', irouterMock);
 
     const mixin = mixinProxy(routable, irouterMock);
