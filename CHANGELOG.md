@@ -1,3 +1,7 @@
+## <small>0.6.6 (2026-12-05)</small>
+
+* docs: Update README ([9668021](https://github.com/sepo27/servicio/commit/9668021))
+
 ## <small>0.6.5 (2026-12-05)</small>
 
 * test: Integration test extended usage ([6052367](https://github.com/sepo27/servicio/commit/6052367))
