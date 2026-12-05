@@ -1,3 +1,9 @@
+## 0.7.0 (2026-12-05)
+
+* feat: Support chainable methods ([fcc1113](https://github.com/sepo27/servicio/commit/fcc1113))
+* test: Document TBench ([968fdd8](https://github.com/sepo27/servicio/commit/968fdd8))
+* test: Move servicio integration test level up ([125c1d1](https://github.com/sepo27/servicio/commit/125c1d1))
+
 ## <small>0.6.10 (2026-12-05)</small>
 
 * docs: Update README ([96d309f](https://github.com/sepo27/servicio/commit/96d309f))
