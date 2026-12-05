@@ -1,3 +1,7 @@
+## <small>0.7.1 (2026-12-05)</small>
+
+* README.mddocs: Update README ([cd98346](https://github.com/sepo27/servicio/commit/cd98346))
+
 ## 0.7.0 (2026-12-05)
 
 * feat: Support chainable methods ([fcc1113](https://github.com/sepo27/servicio/commit/fcc1113))
