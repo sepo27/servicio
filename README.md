@@ -180,3 +180,39 @@ app.useErrorHandler();
 So any error *(and in-fact other)* handler used below `useErrorHandler()` won't be called.  
 (Neither will default express error handler).  
 (This behavior might be changed in the future should the need come).**
+
+## Logging
+
+Servicio provides logging middleware
+```typescript
+app: svc.App
+
+// Has to be at the top
+app.useLog(opts?: svc.LogOptions)
+
+app.useRoute()
+...
+```
+
+`LogOptions`
+```typescript
+{
+  /**
+   * Provide custom logger of svc.Logger interface (or svc.LoggerFactory).
+   * Attaches logger to request as `req.log` (use `svc.Request` which supports `log`).
+   * (See default logger below).
+   */
+  logger?: svc.Logger | svc.LoggerFactory
+
+  /**
+   * Log each reqeust (success or error).
+   * Uses simple request log format by default (not extensible as of now).
+   */
+  logRequests?: boolean
+}
+```
+
+*Default* logger implementation is `Nodelog`:
+- based on NodeJS `Console`
+- color logs (depending on log level)
+- supports per-request debugging with `?debug` query parameter

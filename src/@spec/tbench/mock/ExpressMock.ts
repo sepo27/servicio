@@ -8,6 +8,12 @@ export class ExpressMock {
 
   get req(): ExpressRequestMock {
     return {
+      get: jest.fn().mockReturnThis(),
+      protocol: 'http',
+      method: 'GET',
+      baseUrl: '/',
+      path: '/foo',
+      originalUrl: '/foo',
       query: {},
     } as unknown as ExpressRequestMock;
   }
@@ -17,6 +23,9 @@ export class ExpressMock {
       status: jest.fn().mockReturnThis(),
       set: jest.fn().mockReturnThis(),
       send: jest.fn().mockReturnThis(),
+      on: jest.fn().mockReturnThis(),
+
+      statusCode: 200,
     } as unknown as ExpressResponseMock;
   }
 

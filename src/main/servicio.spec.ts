@@ -224,6 +224,20 @@ describe('servicio', () => {
       });
   });
 
+  it('logs requests with custom logger', async () => {
+    const loggerMock = bench.mock.logger;
+    app
+      .useLog({ logger: loggerMock, logRequests: true })
+      .useRoute('GET /foo', () => new SuccessResponse());
+
+    await agent
+      .get('/foo')
+      .expect(HttpStatus.OK)
+      .expect(() => {
+        expect(loggerMock.info).toHaveBeenCalledTimes(1);
+      });
+  });
+
   it('handles http error with status by default (w/ express default handler)', async () => {
     const error = new BadRequestError();
 

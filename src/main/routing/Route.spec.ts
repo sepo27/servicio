@@ -1,7 +1,6 @@
 import { ExpressMethod } from '../../lib/express/types.js';
 import { HttpMethod, HttpStatus, SuccessResponse } from '../../lib/http-meta/index.js';
 import { TBench } from '../../@spec/index.js';
-import type { ExpressResponseMock } from '../../@spec/tbench/mock/types.js';
 import { RouteAction, RouteEndpoint } from '../types.js';
 import { Route } from './Route.js';
 
@@ -46,10 +45,9 @@ describe('Route', () => {
   it('invokes the action with the request', async () => {
     const
       action = jest.fn(() => Promise.resolve(new SuccessResponse())),
-      route = new Route('GET /foo', action),
-      { req } = bench.mock.express;
+      route = new Route('GET /foo', action);
 
-    await runHandler(route);
+    const { req } = await runHandler(route);
 
     expect(action).toHaveBeenCalledWith(req);
   });
@@ -58,7 +56,7 @@ describe('Route', () => {
     const
       response = new SuccessResponse({ status: HttpStatus.ACCEPTED }),
       route = new Route('GET /foo', () => response),
-      res = await runHandler(route);
+      { res } = await runHandler(route);
 
     expect(res.status).toHaveBeenCalledWith(response.status);
     expect(res.send).toHaveBeenCalled();
@@ -70,7 +68,7 @@ describe('Route', () => {
       body = { foo: 'bar' },
       response = new SuccessResponse({ status: HttpStatus.OK, body }),
       route = new Route('GET /foo', () => Promise.resolve(response)),
-      res = await runHandler(route);
+      { res } = await runHandler(route);
 
     expect(res.status).toHaveBeenCalledWith(response.status);
     expect(res.status).toHaveBeenCalledBefore(res.send);
@@ -82,7 +80,7 @@ describe('Route', () => {
       headers = { 'x-header': 'abc' },
       response = new SuccessResponse({ status: HttpStatus.OK, headers }),
       route = new Route('GET /foo', () => Promise.resolve(response)),
-      res = await runHandler(route);
+      { res } = await runHandler(route);
 
     expect(res.status).toHaveBeenCalledWith(response.status);
     expect(res.set).toHaveBeenCalledWith(headers);
@@ -96,7 +94,7 @@ describe('Route', () => {
       body = { ok: true },
       response = new SuccessResponse({ status: HttpStatus.OK, headers, body }),
       route = new Route('GET /foo', () => Promise.resolve(response)),
-      res = await runHandler(route);
+      { res } = await runHandler(route);
 
     expect(res.status).toHaveBeenCalledWith(response.status);
     expect(res.set).toHaveBeenCalledWith(headers);
@@ -107,7 +105,7 @@ describe('Route', () => {
     const
       response = new SuccessResponse(),
       route = new Route('GET /foo', () => response),
-      res = await runHandler(route);
+      { res } = await runHandler(route);
 
     expect(res.send).toHaveBeenCalledWith();
   });
@@ -118,9 +116,9 @@ describe('Route', () => {
     expect(route.handler).toBe(route.handler);
   });
 
-  async function runHandler(route: Route): Promise<ExpressResponseMock> {
+  async function runHandler(route: Route) {
     const { req, res, next } = bench.mock.express;
     await route.handler(req, res, next);
-    return res;
+    return { req, res };
   }
 });
