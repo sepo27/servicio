@@ -9,7 +9,7 @@ Servicio - backend service framework.
 
 **Features:**
 - lightweight *(as express JS itself)*
-- reusable routes & routers
+- fully reusable routes & routers
 - route actions with returnable responses
 
 # Quick Start
