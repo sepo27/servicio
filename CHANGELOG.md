@@ -1,3 +1,7 @@
+## 0.6.0 (2026-12-05)
+
+* feat: Extend makeRouter() to support options ([b9aa465](https://github.com/sepo27/servicio/commit/b9aa465))
+
 ## 0.5.0 (2026-12-05)
 
 * refaactor: Refactor complete approach to use namespace solution ([4006cd3](https://github.com/sepo27/servicio/commit/4006cd3))
