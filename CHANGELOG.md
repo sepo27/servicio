@@ -1,3 +1,7 @@
+## <small>0.6.9 (2026-12-05)</small>
+
+* docs: Update README ([af9988e](https://github.com/sepo27/servicio/commit/af9988e))
+
 ## <small>0.6.8 (2026-12-05)</small>
 
 * docs: Update README ([e0a5e22](https://github.com/sepo27/servicio/commit/e0a5e22))
