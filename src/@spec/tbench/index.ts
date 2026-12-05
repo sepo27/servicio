@@ -1,2 +1,2 @@
-export { TMock } from './TMock.js';
+export { TMock } from './mock/TMock.js';
 export { TBench } from './TBench.js';

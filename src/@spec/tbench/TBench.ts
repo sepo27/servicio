@@ -1,4 +1,4 @@
-import { TMock } from './TMock.js';
+import { TMock } from './mock/TMock.js';
 
 /**
  * Test Bench.

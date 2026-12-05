@@ -1,7 +1,7 @@
 import { ExpressMethod } from '../../lib/express/types.js';
 import { HttpMethod, HttpStatus, SuccessResponse } from '../../lib/http-meta/index.js';
 import { TBench } from '../../@spec/index.js';
-import type { ExpressResponseMock } from '../../@spec/tbench/types.js';
+import type { ExpressResponseMock } from '../../@spec/tbench/mock/types.js';
 import { RouteAction, RouteEndpoint } from '../types.js';
 import { Route } from './Route.js';
 

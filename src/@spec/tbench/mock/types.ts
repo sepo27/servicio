@@ -1,5 +1,5 @@
 import express from 'express';
-import { ExpressMethod } from '../../lib/express/types.js';
+import { ExpressMethod } from '../../../lib/express/types.js';
 
 export type ExpressRequestMock = express.Request & {};
 
@@ -10,10 +10,3 @@ export type ExpressResponseMock = express.Response & {
 };
 
 export type ExpressRoutableMock = express.IRouter & Record<ExpressMethod, jest.Mock>;
-
-export interface ExpressMock {
-  get req(): ExpressRequestMock
-  get res(): ExpressResponseMock
-  get next(): express.NextFunction
-  getIRouter(key?: string): ExpressRoutableMock
-}
