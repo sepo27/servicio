@@ -1,3 +1,7 @@
+## <small>0.6.1 (2026-12-05)</small>
+
+* docs: Update README ([377d0af](https://github.com/sepo27/servicio/commit/377d0af))
+
 ## 0.6.0 (2026-12-05)
 
 * feat: Extend makeRouter() to support options ([b9aa465](https://github.com/sepo27/servicio/commit/b9aa465))
