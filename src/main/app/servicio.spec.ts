@@ -2,6 +2,7 @@ import { TBench } from '../../@spec/tbench/TBench.js';
 import supertest from 'supertest';
 import { svc } from '../../index.js';
 import { BadRequestError, HttpStatus, InternalServerError, SuccessResponse } from '../../lib/http-meta/index.js';
+import express from 'express';
 
 /**
  * Integration tests for Servicio app.
@@ -64,6 +65,30 @@ describe('servicio', () => {
       });
   });
 
+  it('handles simple route and middleware', async () => {
+    const middleware: express.RequestHandler = (req, _, next) => {
+      // @ts-ignore: TODO
+      req.testValue = 'test';
+      next();
+    };
+
+    app.use(middleware);
+    app.useRoute('GET /test', (req: express.Request) => {
+      return new SuccessResponse({
+        status: HttpStatus.OK,
+        // @ts-ignore: TODO
+        body: { value: req.testValue },
+      });
+    });
+
+    await agent
+      .get('/test')
+      .expect(HttpStatus.OK)
+      .expect(res => {
+        expect(res.body).toEqual({ value: 'test' });
+      });
+  });
+
   it('handles router', async () => {
     const router = svc.router('/foo');
 
@@ -74,6 +99,34 @@ describe('servicio', () => {
     await agent
       .get('/foo/123')
       .expect(HttpStatus.OK);
+  });
+
+  it('handles router and middleware', async () => {
+    const
+      middleware: express.RequestHandler = (req, _, next) => {
+        // @ts-ignore: TODO
+        req.testValue = 'test';
+        next();
+      },
+      router = svc.router('/foo');
+
+    router.use(middleware);
+    router.useRoute('GET /:id', (req: express.Request) => {
+      return new SuccessResponse({
+        status: HttpStatus.OK,
+        // @ts-ignore: TODO
+        body: { value: req.testValue },
+      });
+    });
+
+    app.useRouter(router);
+
+    await agent
+      .get('/foo/123')
+      .expect(HttpStatus.OK)
+      .expect(res => {
+        expect(res.body).toEqual({ value: 'test' });
+      });
   });
 
   it('handles nested router', async () => {
@@ -99,6 +152,73 @@ describe('servicio', () => {
       .expect(itemsResponse.status)
       .expect(res => {
         expect(res.body).toEqual(itemsResponse.body);
+      });
+  });
+
+  it('handles nested router with parent middleware', async () => {
+    const
+      middleware: express.RequestHandler = (req, _, next) => {
+        // @ts-ignore: TODO
+        req.parentValue = 'parent';
+        next();
+      },
+      router = svc.router('/bar'),
+      nestedRouter = svc.router('/:id/items');
+
+    router.use(middleware);
+    nestedRouter.useRoute('GET /', (req: express.Request) => {
+      return new SuccessResponse({
+        status: HttpStatus.OK,
+        // @ts-ignore: TODO
+        body: { parentValue: req.parentValue },
+      });
+    });
+
+    router.useRouter(nestedRouter);
+    app.useRouter(router);
+
+    await agent
+      .get('/bar/123/items')
+      .expect(HttpStatus.OK)
+      .expect(res => {
+        expect(res.body).toEqual({ parentValue: 'parent' });
+      });
+  });
+
+  it('handles nested router with parent and child middlewares', async () => {
+    const
+      parentMiddleware: express.RequestHandler = (req, _, next) => {
+        // @ts-ignore: TODO
+        req.parentValue = 'parent';
+        next();
+      },
+      childMiddleware: express.RequestHandler = (req, _, next) => {
+        // @ts-ignore: TODO
+        req.childValue = 'child';
+        next();
+      },
+      router = svc.router('/bar'),
+      nestedRouter = svc.router('/:id/items');
+
+    router.use(parentMiddleware);
+
+    nestedRouter.use(childMiddleware);
+    nestedRouter.useRoute('GET /', (req: express.Request) => {
+      return new SuccessResponse({
+        status: HttpStatus.OK,
+        // @ts-ignore: TODO
+        body: { parentValue: req.parentValue, childValue: req.childValue },
+      });
+    });
+
+    router.useRouter(nestedRouter);
+    app.useRouter(router);
+
+    await agent
+      .get('/bar/123/items')
+      .expect(HttpStatus.OK)
+      .expect(res => {
+        expect(res.body).toEqual({ parentValue: 'parent', childValue: 'child' });
       });
   });
 

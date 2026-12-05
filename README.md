@@ -27,6 +27,8 @@ import { svc, HttpStatus, SuccessResponse } from '@sepo27/servicio';
 
 const app: svc.App = svc.app();
 
+app.use(...); // Use whatever used with express app itself
+
 app.useRoute('GET /foo', () => {
   return new SuccessResponse({
     status: HttpStatus.OK,
@@ -72,6 +74,8 @@ router.useRoute('GET /', () => new SuccessResponse({
   },
 }))
 
+router.use(...) // Use whaever used with express Router
+
 app.useRouter(router)
 ```
 
@@ -82,7 +86,10 @@ import { svc, SuccessResponse, HttpStatus } from '@sepo27/servicio';
 
 const app: svc.App = svc.app()
 
+// Parent Router
+
 const router: svc.Router = svc.router('/foo')
+
 router.useRoute('GET /', () => new SuccessResponse({
   status: HttpStatus.OK,
   body: {
@@ -90,13 +97,20 @@ router.useRoute('GET /', () => new SuccessResponse({
   },
 }))
 
+router.use(...) // Use whaever used with express Router
+
+// Child Router
+
 const fooItemsRouter: svc.Router = svc.router('/:id/items', { mergeParams: true })
+
 fooItemsRouter.useRoute('GET /', () => new SuccessResponse({
   status: HttpStatus.OK,
   body: {
     items: ['bar']
   },
 }))
+
+fooItemsRouter.use(...) // Use whaever used with express Router
 
 router.useRouter(fooItemsRouter)
 
