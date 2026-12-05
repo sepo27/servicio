@@ -153,7 +153,6 @@ router: svc.Router = svc
 
 Both `svc.app()` and `svc.router()` are factories returning "mixin" objects with `express.Express` and `express.Router` respectively.  
 Implemented using Javascript `Proxy` solution.  
-Currently has limitations *(i.e. absence of chainable methods)*.
 
 ## Http Meta
 
