@@ -1,3 +1,7 @@
+## <small>0.6.10 (2026-12-05)</small>
+
+* docs: Update README ([96d309f](https://github.com/sepo27/servicio/commit/96d309f))
+
 ## <small>0.6.9 (2026-12-05)</small>
 
 * docs: Update README ([af9988e](https://github.com/sepo27/servicio/commit/af9988e))
