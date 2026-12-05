@@ -72,14 +72,15 @@ describe('servicio', () => {
       next();
     };
 
-    app.use(middleware);
-    app.useRoute('GET /test', (req: express.Request) => {
-      return new SuccessResponse({
-        status: HttpStatus.OK,
-        // @ts-ignore: TODO
-        body: { value: req.testValue },
+    app
+      .use(middleware)
+      .useRoute('GET /test', (req: express.Request) => {
+        return new SuccessResponse({
+          status: HttpStatus.OK,
+          // @ts-ignore: TODO
+          body: { value: req.testValue },
+        });
       });
-    });
 
     await agent
       .get('/test')
@@ -90,9 +91,9 @@ describe('servicio', () => {
   });
 
   it('handles router', async () => {
-    const router = svc.router('/foo');
-
-    router.useRoute('GET /:id', () => new SuccessResponse());
+    const router = svc
+      .router('/foo')
+      .useRoute('GET /:id', () => new SuccessResponse());
 
     app.useRouter(router);
 
@@ -110,14 +111,15 @@ describe('servicio', () => {
       },
       router = svc.router('/foo');
 
-    router.use(middleware);
-    router.useRoute('GET /:id', (req: express.Request) => {
-      return new SuccessResponse({
-        status: HttpStatus.OK,
-        // @ts-ignore: TODO
-        body: { value: req.testValue },
+    router
+      .use(middleware)
+      .useRoute('GET /:id', (req: express.Request) => {
+        return new SuccessResponse({
+          status: HttpStatus.OK,
+          // @ts-ignore: TODO
+          body: { value: req.testValue },
+        });
       });
-    });
 
     app.useRouter(router);
 

@@ -1,6 +1,7 @@
 import express from 'express';
 import { TBench } from '../../@spec/index.js';
 import { mixinProxy } from './mixinProxy.js';
+import { Route } from '../routing/Route.js';
 import { RouterX } from '../routing/RouterX.js';
 
 describe('mixinProxy()', () => {
@@ -24,6 +25,22 @@ describe('mixinProxy()', () => {
 
     expect(mixin.path).toBe(routable.path);
     expect(mixin.use()).toBe('bar');
+  });
+
+  it('binds methods from both objects to the proxy for chaining', () => {
+    const
+      irouterMock = bench.mock.express.getIRouter('parent'),
+      childIRouterMock = bench.mock.express.getIRouter('child'),
+      routable = new RouterX('/foo', irouterMock),
+      childRoutable = new RouterX('/child', childIRouterMock),
+      mixin = mixinProxy(routable, irouterMock),
+      childMixin = mixinProxy(childRoutable, childIRouterMock),
+      route = new Route('GET /', jest.fn());
+
+    expect(mixin.use()).toBe(mixin);
+    expect(mixin.useRoute(route)).toBe(mixin);
+    expect(mixin.useRouter(childMixin)).toBe(mixin);
+    expect(mixin.use()).toBe(mixin);
   });
 
   it('does not bind callable values returned by Routable getters', () => {

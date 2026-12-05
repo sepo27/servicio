@@ -8,21 +8,27 @@ export const mixinProxy = <R extends Routable<any>, I extends express.IRouter>(r
     routableRecord = routable as unknown as AnyRecord,
     irouterRecord = irouter as unknown as AnyRecord;
 
-  return new Proxy(irouterRecord, {
+  const proxy = new Proxy(irouterRecord, {
     get(_, prop) {
       if (prop in routableRecord) {
         const value = routableRecord[prop];
 
         const routableDescriptor = getPropertyDescriptor(routableRecord, prop);
 
-        // Bind only Routable methods to Routable
+        // Bind only Routable methods to the proxy
         return typeof value === 'function' && routableDescriptor && 'value' in routableDescriptor
-          ? value.bind(routableRecord)
+          ? Function.prototype.bind.call(value, proxy)
           : value;
       }
 
       const value = irouterRecord[prop];
-      return typeof value === 'function' ? value.bind(irouterRecord) : value;
+
+      // Express exposes its internal router as a callable getter; preserve its own receiver.
+      if (typeof value === 'function' && prop !== 'router') {
+        return Function.prototype.bind.call(value, proxy);
+      }
+
+      return value;
     },
 
     set(_, prop, value) {
@@ -38,7 +44,9 @@ export const mixinProxy = <R extends Routable<any>, I extends express.IRouter>(r
     has(_, prop) {
       return prop in routableRecord || prop in irouterRecord;
     },
-  }) as R & I;
+  });
+
+  return proxy as R & I;
 };
 
 /*** Private ***/

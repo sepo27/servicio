@@ -130,7 +130,24 @@ app.useRouter(router)
 
 *:information_source: Mind `mergeParams` option to handle params in sub-routers (see [here](https://expressjs.com/en/5x/guide/routing/#expressrouter))*  
 
-*:information_source: Servicio does not currently support chainable methods (due to mixin proxy complexity)*
+Chainable methods
+```typescript
+// Methods in svc.App / svc.Router are chaniable
+
+app: svc.App = svc
+  .app()
+  .use()
+  .useRoute()
+  .useRouter()
+  .use()
+
+router: svc.Router = svc
+  .router('/foo')
+  .use()
+  .useRoute()
+  .useRouter()
+  .use()
+```
 
 ## Express wrappers
 

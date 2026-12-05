@@ -30,7 +30,7 @@ export class TMock {
 
       getIRouter(key: string = 'express.routable'): ExpressRoutableMock {
         const mock = Object.values(ExpressMethod).reduce((acc, method) => Object.assign(acc, {
-          [method]: jest.fn(),
+          [method]: jest.fn().mockReturnThis(),
         }), {});
         return tmock.makeStructMock(key, mock) as ExpressRoutableMock;
       },
