@@ -9,8 +9,8 @@ Backend Service Frame.
 
 **Features:**
 - lightweight *(as express JS itself)*
-- reusable routes abstraction
-- simplified router actions (with returning responses)
+- reusable routes & routers
+- route actions with returnable responses
 
 # Quick Start
 
