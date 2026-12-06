@@ -1,3 +1,8 @@
+## 0.8.0 (2026-12-06)
+
+* feat: Add logging support ([8d2c435](https://github.com/sepo27/servicio/commit/8d2c435))
+* test: Refactor TMock and extend express.req ([26c3fb4](https://github.com/sepo27/servicio/commit/26c3fb4))
+
 ## <small>0.7.1 (2026-12-05)</small>
 
 * README.mddocs: Update README ([cd98346](https://github.com/sepo27/servicio/commit/cd98346))
