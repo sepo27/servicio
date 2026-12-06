@@ -1,3 +1,7 @@
+## <small>0.8.2 (2026-12-06)</small>
+
+* README.mddocs: Update README ([88988b4](https://github.com/sepo27/servicio/commit/88988b4))
+
 ## <small>0.8.1 (2026-12-06)</small>
 
 * README.mddocs: Update README ([ac69bc8](https://github.com/sepo27/servicio/commit/ac69bc8))
