@@ -8,7 +8,12 @@
 **Servicio** - backend service framework.  
 *(Extension over [express](https://www.npmjs.com/package/express)).*
 
-**Features:**
+### Purpose
+
+For quick prototyping of web apps & services *(no bloatware)*.
+
+### Features
+
 - lightweight *(as express JS itself)*
 - fully reusable routes & routers
 - route actions with returnable responses
