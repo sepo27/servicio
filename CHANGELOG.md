@@ -1,3 +1,7 @@
+## <small>0.8.1 (2026-12-06)</small>
+
+* README.mddocs: Update README ([ac69bc8](https://github.com/sepo27/servicio/commit/ac69bc8))
+
 ## 0.8.0 (2026-12-06)
 
 * feat: Add logging support ([8d2c435](https://github.com/sepo27/servicio/commit/8d2c435))
