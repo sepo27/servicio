@@ -10,10 +10,10 @@
 **Purpose** - For quick prototyping of web apps & services *(no bloatware)*.
 
 **Features:**
-- lightweight *(as express JS itself)*
-- fully reusable routes & routers
-- route actions with returnable responses
-- error handling supporting `http-meta` errors
+- **lightweight** *(as express JS itself)*
+- fully **reusable routes & routers**
+- route **actions** with **returnable responses**
+- error **handling supporting `http-meta`** errors
 - logging
 
 # Quick Start
