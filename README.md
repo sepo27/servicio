@@ -58,7 +58,7 @@ app.listen(3000, () => {
 Reusable routes
 
 ```typescript
-import { svc, SuccessResponse } from '@sepo27/servicio';
+import { svc, SuccessResponse } from '@sepo27/servicio'
 
 const app: svc.App = svc.app()
 
@@ -70,7 +70,7 @@ app.useRoute(fooRoute)
 Router
 
 ```typescript
-import { svc, SuccessResponse, HttpStatus } from '@sepo27/servicio';
+import { svc, SuccessResponse, HttpStatus } from '@sepo27/servicio'
 
 const app: svc.App = svc.app()
 
@@ -93,7 +93,7 @@ app.useRouter(router)
 Nested Router
 
 ```typescript
-import { svc, SuccessResponse, HttpStatus } from '@sepo27/servicio';
+import { svc, SuccessResponse, HttpStatus } from '@sepo27/servicio'
 
 const app: svc.App = svc.app()
 
