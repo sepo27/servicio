@@ -5,6 +5,8 @@
     "target": "es6",
     "sourceMap": true,
     "allowSyntheticDefaultImports": true,
+    "strict": true,
+    "noUncheckedSideEffectImports": false,
     "rootDir": "./",
     "outDir": "./dist",
     "types": ["node", "jest", "jest-extended"]
