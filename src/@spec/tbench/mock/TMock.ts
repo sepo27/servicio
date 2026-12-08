@@ -1,3 +1,4 @@
+import typia from 'typia';
 import { MockCache } from './MockCache.js';
 import { ExpressMock } from './ExpressMock.js';
 import { Logger } from '../../../main/logging/types.js';
@@ -11,7 +12,18 @@ export class TMock {
   }
 
   public readonly express: ExpressMock;
+
   public readonly logger: Logger; // TODO: type Logger ?
+
+  public get typia() {
+    const self = this;
+
+    return {
+      get validator(): jest.SpyInstance<typia.IValidation<any>> {
+        return self.cache.mock('typia', () => jest.fn());
+      },
+    };
+  }
 
   public reset() {
     this.cache.reset();

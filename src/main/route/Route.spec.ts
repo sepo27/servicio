@@ -1,5 +1,5 @@
 import { ExpressMethod } from '../../lib/express/types.js';
-import { HttpMethod, HttpStatus, SuccessResponse } from '../../lib/http-meta/index.js';
+import { BadRequestError, HttpMethod, HttpStatus, SuccessResponse } from '../../lib/http-meta/index.js';
 import { TBench } from '../../@spec/index.js';
 import { RouteAction, RouteEndpoint } from './types.js';
 import { Route } from './Route.js';
@@ -18,7 +18,7 @@ describe('Route', () => {
   it('constructs from an endpoint object and exposes endpoint properties', () => {
     const
       endpoint: RouteEndpoint = { method: HttpMethod.POST, path: '/foo' },
-      action: RouteAction = () => new SuccessResponse(),
+      action: RouteAction<any> = () => new SuccessResponse(),
       route = new Route(endpoint, action);
 
     expect(route.endpoint).toBe(endpoint);
@@ -47,7 +47,7 @@ describe('Route', () => {
       action = jest.fn(() => Promise.resolve(new SuccessResponse())),
       route = new Route('GET /foo', action);
 
-    const { req } = await runHandler(route);
+    const { req } = await runRouteHandler(route);
 
     expect(action).toHaveBeenCalledWith(req);
   });
@@ -56,7 +56,7 @@ describe('Route', () => {
     const
       response = new SuccessResponse({ status: HttpStatus.ACCEPTED }),
       route = new Route('GET /foo', () => response),
-      { res } = await runHandler(route);
+      { res } = await runRouteHandler(route);
 
     expect(res.status).toHaveBeenCalledWith(response.status);
     expect(res.send).toHaveBeenCalled();
@@ -68,7 +68,7 @@ describe('Route', () => {
       body = { foo: 'bar' },
       response = new SuccessResponse({ status: HttpStatus.OK, body }),
       route = new Route('GET /foo', () => Promise.resolve(response)),
-      { res } = await runHandler(route);
+      { res } = await runRouteHandler(route);
 
     expect(res.status).toHaveBeenCalledWith(response.status);
     expect(res.status).toHaveBeenCalledBefore(res.send);
@@ -80,7 +80,7 @@ describe('Route', () => {
       headers = { 'x-header': 'abc' },
       response = new SuccessResponse({ status: HttpStatus.OK, headers }),
       route = new Route('GET /foo', () => Promise.resolve(response)),
-      { res } = await runHandler(route);
+      { res } = await runRouteHandler(route);
 
     expect(res.status).toHaveBeenCalledWith(response.status);
     expect(res.set).toHaveBeenCalledWith(headers);
@@ -94,7 +94,7 @@ describe('Route', () => {
       body = { ok: true },
       response = new SuccessResponse({ status: HttpStatus.OK, headers, body }),
       route = new Route('GET /foo', () => Promise.resolve(response)),
-      { res } = await runHandler(route);
+      { res } = await runRouteHandler(route);
 
     expect(res.status).toHaveBeenCalledWith(response.status);
     expect(res.set).toHaveBeenCalledWith(headers);
@@ -105,7 +105,7 @@ describe('Route', () => {
     const
       response = new SuccessResponse(),
       route = new Route('GET /foo', () => response),
-      { res } = await runHandler(route);
+      { res } = await runRouteHandler(route);
 
     expect(res.send).toHaveBeenCalledWith();
   });
@@ -116,7 +116,76 @@ describe('Route', () => {
     expect(route.handler).toBe(route.handler);
   });
 
-  async function runHandler(route: Route) {
+  it('validate() accepts request validator and returns this', () => {
+    const route = new Route('GET /foo', () => new SuccessResponse());
+    expect(route.validate(bench.mock.typia.validator as any)).toBe(route);
+  });
+
+  it('handler invokes normally when request validation passes', () => {
+    const response = new SuccessResponse({
+      status: HttpStatus.CREATED,
+    });
+
+    const validator = bench.mock.typia.validator.mockReturnValue({
+      success: true,
+      data: {},
+    });
+
+    const route = new Route('GET /foo', () => response).validate(validator as any);
+
+    expect(runRouteHandler(route)).resolves.not.toThrow();
+  });
+
+  it('handler throws bad request error when request validation fails', async () => {
+    const validator = bench.mock.typia.validator.mockReturnValue({
+      success: false,
+      errors: [
+        {
+          path: '$input.body.name',
+          expected: 'string',
+          value: undefined,
+          description: 'Dummy desc',
+        },
+        {
+          path: '$input.body.sex',
+          expected: '("female" | "male")',
+          value: undefined,
+          description: 'Dummy desc',
+        },
+      ],
+      data: null,
+    });
+
+    const expectedErrResBody = {
+      errors: {
+        'body.name': {
+          path: 'body.name',
+          message: 'Value "undefined" does not match expected: string',
+        },
+        'body.sex': {
+          path: 'body.sex',
+          message: 'Value "undefined" does not match expected: ("female" | "male")',
+        },
+      },
+    };
+
+    const route = new Route('GET /foo', () => new SuccessResponse()).validate(validator as any);
+
+    let expectedErr;
+
+    try {
+      await runRouteHandler(route);
+    } catch (err) { expectedErr = err; }
+
+    expect(expectedErr).toBeInstanceOf(BadRequestError);
+    expect(expectedErr).toMatchObject({
+      body: expectedErrResBody,
+    });
+  });
+
+  /*** Private ***/
+
+  async function runRouteHandler(route: Route) {
     const { req, res, next } = bench.mock.express;
     await route.handler(req, res, next);
     return { req, res };

@@ -1,20 +1,25 @@
 import express from 'express';
 import { ExpressMethod } from '../../lib/express/types.js';
-import { HttpMethod } from '../../lib/http-meta/index.js';
-import { RouteAction, RouteEndpoint, RouteEndpointParam } from './types.js';
+import { BadRequestError, HttpMethod } from '../../lib/http-meta/index.js';
+import { RouteAction, RouteEndpoint, RouteEndpointParam, RouteSpec } from './types.js';
+import { TypiaValiator } from '../../lib/typia/types.js';
+import { IValidation } from 'typia';
+import { ServicioRequest } from '../types.js';
 
 const
   httpMethodsList = Object.values(HttpMethod).join('|'),
   stringEndpointPattern = new RegExp(`^(${httpMethodsList})\\s(/.*)$`);
 
-export class Route {
-  constructor(endpoint: RouteEndpointParam, action: RouteAction) {
+export class Route<Spec extends RouteSpec = RouteSpec> {
+  constructor(endpoint: RouteEndpointParam, action: RouteAction<Spec>) {
     this.endpoint = typeof endpoint === 'string' ? this.parseEndpoint(endpoint) : endpoint;
     this.action = action;
   }
 
+  /*** Public ***/
+
   public readonly endpoint: RouteEndpoint;
-  public readonly action: RouteAction;
+  public readonly action: RouteAction<Spec>;
 
   get path(): string {
     return this.endpoint.path;
@@ -30,6 +35,10 @@ export class Route {
     }
 
     this.requestHandler = async (req, res) => {
+      this.validateRequest(req);
+
+      // Send response
+
       const response = await this.action(req);
 
       if (response.headers) {
@@ -48,7 +57,15 @@ export class Route {
     return this.requestHandler;
   }
 
+  public validate<T extends Spec['request'] = Spec['request']>(validator: TypiaValiator<T>) {
+    this.reqValidator = validator;
+    return this;
+  }
+
+  /*** Private ***/
+
   private requestHandler: express.RequestHandler | null = null;
+  private reqValidator: TypiaValiator<Spec['request']> | null = null;
 
   private parseEndpoint(endpoint: string): RouteEndpoint {
     const match = endpoint.match(stringEndpointPattern);
@@ -59,5 +76,30 @@ export class Route {
 
     const [, method, path] = match;
     return { method: method as HttpMethod, path };
+  }
+
+  private validateRequest(req: ServicioRequest) {
+    if (this.reqValidator) {
+      const validation: IValidation<Spec['request']> = this.reqValidator(req);
+
+      if (validation.success) {
+        return;
+      }
+
+      // Map to error map
+
+      const errors = validation.errors.reduce((acc, { path: vpath, expected, value }) => {
+        const path = vpath.split('$input.')[1];
+
+        return Object.assign(acc, {
+          [path]: {
+            path,
+            message: `Value "${value}" does not match expected: ${expected}`,
+          },
+        });
+      }, {});
+
+      throw new BadRequestError({ body: { errors } });
+    }
   }
 }

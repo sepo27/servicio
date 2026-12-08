@@ -1,5 +1,24 @@
-import express from 'express';
-import { HttpMethod, HttpResponse } from '../../lib/http-meta/index.js';
+import { ServicioRequest } from '../types.js';
+import { IncomingHttpHeaders } from 'node:http';
+import { HttpBody, HttpMethod, HttpResponse } from '../../lib/http-meta/index.js';
+
+export interface RouteSpec {
+  request: RouteRequestSpec
+  response: RouteResponseSpec
+}
+
+// TODO: Re-use from libs ?
+interface RouteRequestSpec {
+  params?: any // TODO: express.ParamsDictionary ???
+
+  query?: any // TODO: should be express.Query ???
+
+  headers?: IncomingHttpHeaders
+
+  body?: HttpBody
+}
+
+type RouteResponseSpec = HttpResponse
 
 export interface RouteEndpoint {
   path: string
@@ -8,4 +27,5 @@ export interface RouteEndpoint {
 
 export type RouteEndpointParam = RouteEndpoint | string;
 
-export type RouteAction = (req: express.Request) => HttpResponse | Promise<HttpResponse>;
+export type RouteAction<Spec extends RouteSpec> =
+  (req: ServicioRequest & Spec['request']) => Spec['response'] | Promise<Spec['response']>;

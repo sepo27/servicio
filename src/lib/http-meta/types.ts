@@ -1,0 +1,2 @@
+// TODO: nested struct ?
+export type HttpBody = Record<string, any>

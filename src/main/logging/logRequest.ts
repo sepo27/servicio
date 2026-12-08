@@ -3,7 +3,7 @@ import path from 'node:path';
 import { ServicioRequest } from '../types.js';
 
 const LOG_FORMAT = `
-  [{date}] {req.method} {reqPath} {res.statusCode}
+  [{date}] {req.method} {reqPath} {res.statusCode} {res.statusMessage}
   ({reqUserAgent} | {req.ip} | {reqHttpSpec})
 `;
 const EMPTY_VALUE = 'null';

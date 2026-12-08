@@ -9,10 +9,10 @@
     "build": "tsc -p ./tsconfig.build.json",
     "lint:base": "eslint -c ./eslint.config.js",
     "lint": "pnpm lint:base ./src",
-    "typecheck": "tsc --noEmit -p tsconfig.json",
-    "test:base": "jest -c ./jest.config.js",
+    "typecheck": "node ./node_modules/@typescript/native/bin/tsc --noEmit -p ./tsconfig.json",
+    "test:base": "pnpm typecheck && jest -c ./jest.config.js",
     "test": "pnpm test:base ./src",
-    "server.sand": "tsx .sandbox/server",
+    "server.sand": "ttsx .sandbox/server",
     "prepack": "husky && pnpm run build",
     "version": "conventional-changelog -i CHANGELOG.md -s -n .versionrc.js && git add CHANGELOG.md",
     "release": "./scripts/release.sh"
@@ -52,7 +52,9 @@
     "supertest": "^7.3.2",
     "ts-jest": "^29.4.15",
     "tsx": "^4.23.15",
-    "typescript": "npm:@typescript/typescript6@^6.0.2"
+    "ttsc": "^0.39.3",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "typia": "^15.5.0"
   },
   "peerDependencies": {
     "express": "^5.3.0"

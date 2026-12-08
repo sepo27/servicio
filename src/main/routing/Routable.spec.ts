@@ -33,12 +33,12 @@ describe('Routable', () => {
     expect(register).toHaveBeenCalledWith(route.path, route.handler);
   });
 
-  it('creates and registers a route from inline parameters', () => {
+  it('useRoute() creates and registers a route from inline parameters', () => {
     const
       register = jest.fn(),
       router = { get: register } as unknown as express.IRouter,
       endpoint: RouteEndpoint = { method: HttpMethod.GET, path: '/foo' },
-      action: RouteAction = () => new SuccessResponse(),
+      action: RouteAction<any> = () => new SuccessResponse(),
       route = new Route(endpoint, action),
       routable = new TestRoutable(router),
       makeRouteMock = jest.spyOn(makeRouteModule, 'makeRoute').mockReturnValue(route);
@@ -48,6 +48,24 @@ describe('Routable', () => {
     expect(makeRouteMock).toHaveBeenCalledTimes(1);
     expect(makeRouteMock).toHaveBeenCalledWith(endpoint, action);
     expect(register).toHaveBeenCalledWith(route.path, route.handler);
+  });
+
+  it('useRoute() passes the inline validate option to the route', () => {
+    const
+      { validator } = bench.mock.typia,
+      register = jest.fn(),
+      router = { get: register } as unknown as express.IRouter,
+      endpoint: RouteEndpoint = { method: HttpMethod.GET, path: '/foo' },
+      action: RouteAction<any> = () => new SuccessResponse(),
+      route = new Route(endpoint, action),
+      validateMock = jest.spyOn(route, 'validate'),
+      routable = new TestRoutable(router);
+
+    jest.spyOn(makeRouteModule, 'makeRoute').mockReturnValue(route);
+
+    routable.useRoute(endpoint, action, { validate: validator as any });
+
+    expect(validateMock).toHaveBeenCalledWith(validator);
   });
 
   it('useRouter() mounts a nested router at its path', () => {

@@ -3,6 +3,8 @@ import supertest from 'supertest';
 import { svc } from '../index.js';
 import { BadRequestError, HttpStatus, InternalServerError, SuccessResponse } from '../lib/http-meta/index.js';
 import express from 'express';
+import typia from 'typia';
+import type { RouteSpec } from './route/types.js';
 
 /**
  * Integration tests for Servicio app.
@@ -277,5 +279,75 @@ describe('servicio', () => {
       .expect(res => {
         expect(res.body).toEqual(error.body);
       });
+  });
+
+  xit('dummy test to verify typia compilation', () => {
+    interface Foo {}
+    expect(typia.createValidate<Foo>()).not.toBeNull();
+  });
+
+  xit('returns bad request errors when request validation fails', async () => {
+    app.use(express.json());
+
+    interface FooRouteSpec extends RouteSpec {
+      request: {
+        body: {
+          name: string
+          surnam?: string
+          sex: 'male' | 'female'
+        }
+      }
+    }
+
+    const route = svc
+      .route<FooRouteSpec>('POST /foo', () => new SuccessResponse({ status: HttpStatus.CREATED }))
+      .validate(typia.createValidate<FooRouteSpec['request']>());
+
+    app.useRoute(route);
+    app.useErrorHandler();
+
+    await agent
+      .post('/foo')
+      .send({})
+      .expect(HttpStatus.BAD_REQUEST)
+      .expect(res => {
+        expect(res.body).toHaveProperty('errors');
+        expect(res.body.errors).toEqual({
+          'body.name': {
+            path: 'body.name',
+            message: 'Value "undefined" does not match expected: string',
+          },
+          'body.sex': {
+            path: 'body.sex',
+            message: 'Value "undefined" does not match expected: ("female" | "male")',
+          },
+        });
+      });
+  });
+
+  xit('handles requests that pass route request validation', async () => {
+    app.use(express.json());
+
+    interface FooRouteSpec extends RouteSpec {
+      request: {
+        body: {
+          name: string
+          surnam?: string
+          sex: 'male' | 'female'
+        }
+      }
+    }
+
+    const route = svc
+      .route<FooRouteSpec>('POST /foo', () => new SuccessResponse({ status: HttpStatus.CREATED }))
+      .validate(typia.createValidate<FooRouteSpec['request']>());
+
+    app.useRoute(route);
+    app.useErrorHandler();
+
+    await agent
+      .post('/foo')
+      .send({ name: 'John', sex: 'male' })
+      .expect(HttpStatus.CREATED);
   });
 });

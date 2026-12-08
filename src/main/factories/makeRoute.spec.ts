@@ -13,7 +13,7 @@ describe('makeRoute()', () => {
   it('calls the Route constructor with an endpoint object and action', () => {
     const
       endpoint: RouteEndpoint = { method: HttpMethod.GET, path: '/foo' },
-      action: RouteAction = () => new SuccessResponse();
+      action: RouteAction<any> = () => new SuccessResponse();
 
     makeRoute(endpoint, action);
 
@@ -23,7 +23,7 @@ describe('makeRoute()', () => {
 
   it('calls the Route constructor with a string endpoint and action', () => {
     const
-      action: RouteAction = () => new SuccessResponse(),
+      action: RouteAction<any> = () => new SuccessResponse(),
       endpoint = 'POST /foo';
 
     makeRoute(endpoint, action);
