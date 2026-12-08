@@ -1,7 +1,7 @@
 import type express from 'express';
 import { makeRoute } from '../factories/makeRoute.js';
-import type { Route } from './Route.js';
-import type { RouteAction, RouteEndpointParam } from '../types.js';
+import type { Route } from '../route/Route.js';
+import type { RouteAction, RouteEndpointParam } from '../route/types.js';
 import type { Router } from './Router.js';
 
 export type UseRouteParams = [Route] | [RouteEndpointParam, RouteAction];

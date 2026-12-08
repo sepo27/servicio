@@ -1,7 +1,7 @@
 import express from 'express';
 import { TBench } from '../../@spec/index.js';
 import { mixinProxy } from './mixinProxy.js';
-import { Route } from '../routing/Route.js';
+import { Route } from '../route/Route.js';
 import { RouterX } from '../routing/RouterX.js';
 
 describe('mixinProxy()', () => {

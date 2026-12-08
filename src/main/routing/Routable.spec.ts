@@ -2,11 +2,11 @@ import express from 'express';
 import { TBench } from '../../@spec/index.js';
 import { HttpMethod, SuccessResponse } from '../../lib/http-meta/index.js';
 import * as makeRouteModule from '../factories/makeRoute.js';
-import { Route } from './Route.js';
+import { Route } from '../route/Route.js';
 import { Routable } from './Routable.js';
 import { RouterX } from './RouterX.js';
 import { Router } from './Router.js';
-import type { RouteAction, RouteEndpoint } from '../types.js';
+import type { RouteAction, RouteEndpoint } from '../route/types.js';
 
 describe('Routable', () => {
   let bench: TBench;

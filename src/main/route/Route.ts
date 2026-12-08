@@ -1,7 +1,7 @@
 import express from 'express';
 import { ExpressMethod } from '../../lib/express/types.js';
 import { HttpMethod } from '../../lib/http-meta/index.js';
-import { RouteAction, RouteEndpoint, RouteEndpointParam } from '../types.js';
+import { RouteAction, RouteEndpoint, RouteEndpointParam } from './types.js';
 
 const
   httpMethodsList = Object.values(HttpMethod).join('|'),

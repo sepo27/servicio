@@ -1,9 +1,9 @@
 import { HttpMethod, SuccessResponse } from '../../lib/http-meta/index.js';
-import { Route } from '../routing/Route.js';
-import type { RouteAction, RouteEndpoint } from '../types.js';
+import { Route } from '../route/Route.js';
+import type { RouteAction, RouteEndpoint } from '../route/types.js';
 import { makeRoute } from './makeRoute.js';
 
-jest.mock('../routing/Route.js', () => ({ Route: jest.fn() }));
+jest.mock('../route/Route.js', () => ({ Route: jest.fn() }));
 
 describe('makeRoute()', () => {
   beforeEach(() => {
