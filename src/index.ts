@@ -1,6 +1,4 @@
-import { makeApp } from './main/factories/makeApp.js';
-import { makeRoute } from './main/factories/makeRoute.js';
-import { makeRouter } from './main/factories/makeRouter.js';
+import { makeApp, makeRoute, makeRouter } from './main/factories/index.js';
 import type { App as AppType } from './main/app/App.js';
 import { Route as RouteClass } from './main/route/Route.js';
 import type { Router as RouterType } from './main/routing/Router.js';
