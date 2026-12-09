@@ -7,7 +7,7 @@ println() {
 }
 
 msg() {
-  printf "[precommit] $1: $2" "${@:3}"
+  printf "[checks] $1: $2" "${@:3}"
 }
 
 infom() {

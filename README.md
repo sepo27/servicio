@@ -1,3 +1,24 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+# Contents
+
+- [Status](#status)
+- [What](#what)
+- [Quick Start](#quick-start)
+- [Usage](#usage)
+  - [Common cases](#common-cases)
+    - [Reusable routes](#reusable-routes)
+    - [Router](#router)
+    - [Nested Router](#nested-router)
+    - [Chainable methods](#chainable-methods)
+    - [Request validation](#request-validation)
+  - [Express wrappers](#express-wrappers)
+  - [Http Meta](#http-meta)
+  - [Error handling](#error-handling)
+  - [Logging](#logging)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # Status
 
 **:warning: ACTIVE DEVELOPMENT :warning:**  
@@ -30,10 +51,10 @@ pnpm install @sepo27/servicio
 ```typescript
 import { svc, HttpStatus, SuccessResponse } from '@sepo27/servicio';
 
-// svc.App is a "mixin" of servicio `AppX` class & express.Express
+// svc.App is a "mixin" with express.Express
 const app: svc.App = svc.app();
 
-// Use whatever used with express app itself
+// Express API one-to-one
 app.use(...);
 
 // Inline route usage

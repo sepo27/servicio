@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
 
-# Reference the precommit script from hooks/
-exec "$(dirname "$0")/../hooks/precommit.sh"
+# Run the pre-commit scripts from hooks/
+
+HOOKS_DIR="$(dirname "$0")/../hooks"
+
+"$HOOKS_DIR/checks.precommit.sh" && "$HOOKS_DIR/readme-toc.precommit.sh"
