@@ -11,7 +11,7 @@
 
 **Features:**
 - **lightweight** *(as express JS itself)*
-- fully **reusable routes & routers**
+- fully **modular / reusable routes & routers**
 - route **actions** with **returnable responses**
 - error **handling supporting `http-meta`** errors
 - **logging** support
@@ -203,6 +203,7 @@ Yes, looks like long-standing dream of dev came true: to generate route request 
 
 **How it works**
 - [typia](https://www.npmjs.com/package/typia) generates & injects stuff *(request validator function in this case)* **compile time** (from TS definitions)
+  - (extra validation rules as max-len / format / etc are supported as well; checkout [here](https://typia.io/docs/validators/validate/#reusable-factories) for e.g.)
 - it requires Typescript v7 though !
   - (due to enhanced compiler AST API exposed by GO compiler in TSv7)
   - (or perhaps some tooling around can hook up with `typia`; it's out of the scope of Servicio)
