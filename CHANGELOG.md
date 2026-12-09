@@ -1,3 +1,5 @@
+## 0.9.0 (2026-12-09)
+
 ## <small>0.8.6 (2026-12-09)</small>
 
 * docs: Update README ([d43d50c](https://github.com/sepo27/servicio/commit/d43d50c))
