@@ -55,7 +55,7 @@ app.listen(3000, () => {
 
 ## Common cases
 
-Reusable routes
+### Reusable routes
 
 ```typescript
 import { svc, SuccessResponse } from '@sepo27/servicio'
@@ -67,7 +67,7 @@ const fooRoute: svc.Route = svc.route('GET /foo', () => new SuccessResponse())
 app.useRoute(fooRoute)
 ```
 
-Router
+### Router
 
 ```typescript
 import { svc, SuccessResponse, HttpStatus } from '@sepo27/servicio'
@@ -90,7 +90,7 @@ router.use(...)
 app.useRouter(router)
 ```
 
-Nested Router
+### Nested Router
 
 ```typescript
 import { svc, SuccessResponse, HttpStatus } from '@sepo27/servicio'
@@ -133,7 +133,8 @@ app.useRouter(router)
 
 *:information_source: Mind `mergeParams` option to handle params in sub-routers (see [here](https://expressjs.com/en/5x/guide/routing/#expressrouter))*  
 
-Chainable methods
+### Chainable methods
+
 ```typescript
 // Methods in svc.App / svc.Router are chaniable
 
@@ -151,6 +152,66 @@ router: svc.Router = svc
   .useRouter()
   .use()
 ```
+
+### Request validation
+
+```typescript
+import typia from 'typia';
+import { svc, HttpStatus, SuccessResponse } from 'servicio'
+
+app: svc.App
+
+// Define route spec
+
+type CrateFooBody = {
+  id: string
+}
+
+CreateFooSpec extends svc.RouteSpec {
+  request: {
+    query?: {
+      debug?: boolean
+    }
+    
+    body: {
+      foo: string
+      bar: 'one' | 'three'
+      // ... other interface definitions
+    }
+  }
+  
+  response: SuccessResponse<CrateFooBody>
+}
+
+// Inline route request validation
+
+app.useRoute<FooSpec>('POST /foo', () => new SuccessResponse({
+  status: HttpStatus.CREATED,
+  body: { id: '123' },
+}), {
+  validate: typia.createValidate<FooSpec['request']>()
+})
+
+// Route instancse request validation
+
+fooRoute = svc
+  .route<CreateFooSpec>('POST /foo', () => new SuccessResponse(...))
+  .validate(typia.createValidation<FooSpec['request']>())
+
+app.useRoute<CreateFooSpec>(fooRoute)
+```
+
+Huh :thinking: :question:  
+Yes, looks like long-standing dream of dev came true: to generate route request validation from types along.  
+
+**How it works**
+- [typia](https://www.npmjs.com/package/typia) generates & injects stuff *(request validator function in this case)* **compile time** (from TS definitions)
+- it requires Typescript v7 though !
+  - (due to enhanced compiler AST API exposed by GO compiler in TSv7)
+  - (or perhaps some tooling around can hook up with `typia`; it's out of the scope of Servicio)
+- then `Route` uses validator function to run against request and throw accordingly *(which bubbles up as response error)*
+
+*:information_source: Otherwise, if messing with `typia` is too complex for the project, just pass in validator function complying to `typia.IValidation` interface (see `typia.createValidate`)*
 
 ## Express wrappers
 
