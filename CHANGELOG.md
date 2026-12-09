@@ -1,3 +1,7 @@
+## <small>0.9.2 (2026-12-09)</small>
+
+* refactor: Refactor index ([e480ce5](https://github.com/sepo27/servicio/commit/e480ce5))
+
 ## <small>0.9.1 (2026-12-09)</small>
 
 * Update package keywords ([e3a0962](https://github.com/sepo27/servicio/commit/e3a0962))
