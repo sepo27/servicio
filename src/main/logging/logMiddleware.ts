@@ -11,6 +11,11 @@ interface Options {
 }
 export { Options as LogMiddlewareOpts };
 
+/**
+ * Logging setup middleware.
+ *
+ * @param opts
+ */
 export const logMiddleware = (opts: Options = {}): express.RequestHandler => {
   return (req: ServicioRequest, res, next) => {
     req.log = makeLogger(req, opts);

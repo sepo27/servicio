@@ -17,6 +17,15 @@ const customFieldMap: Record<string, (req: ServicioRequest, res: express.Respons
 
 const fieldPattern = /\{([\w.]+)\}/g;
 
+/**
+ * Logs request upon response finish.
+ * (To capture response status).
+ *
+ * Uses default log format.
+ *
+ * @param req
+ * @param res
+ */
 export const logRequest = (req: ServicioRequest, res: express.Response) => {
   res.on('finish', () => {
     const logMessage = LOG_FORMAT

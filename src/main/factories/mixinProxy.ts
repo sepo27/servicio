@@ -3,6 +3,13 @@ import express from 'express';
 
 type AnyRecord = Record<PropertyKey, any>;
 
+/**
+ * Utility function to "mixin" object of Routable class with object of express.IRouter interface.
+ * (Meant to be used to produce Servicio app / router "mixins" only).
+ *
+ * @param routable
+ * @param irouter
+ */
 export const mixinProxy = <R extends Routable<any>, I extends express.IRouter>(routable: R, irouter: I): R & I => {
   const
     routableRecord = routable as unknown as AnyRecord,

@@ -3,6 +3,10 @@ import { Routable } from '../routing/Routable.js';
 import { errorHandler } from './errorHandler.js';
 import { logMiddleware, LogMiddlewareOpts } from '../logging/logMiddleware.js';
 
+/**
+ * Actual Servicio app implementation class.
+ * "Mixedin" with express.Express to support custom logic.
+ */
 export class AppX extends Routable<express.Express> {
   constructor(expressApp: express.Express) {
     super(expressApp);

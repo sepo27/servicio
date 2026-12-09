@@ -11,6 +11,9 @@ interface UseRouteOpts<S extends RouteSpec> {
   validate?: TypiaValiator<S['request']>
 }
 
+/**
+ * Encompasses re-usable routing logic utilized by Servicio app & router.
+ */
 export abstract class Routable<I extends express.IRouter> {
   public useRoute<Spec extends RouteSpec = RouteSpec>(...args: UseRouteParams<Spec>): this {
     const route = args.length === 1 ? args[0] : makeRoute(args[0], args[1]);

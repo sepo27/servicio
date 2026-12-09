@@ -10,6 +10,10 @@ const
   httpMethodsList = Object.values(HttpMethod).join('|'),
   stringEndpointPattern = new RegExp(`^(${httpMethodsList})\\s(/.*)$`);
 
+/**
+ * Class to instantiate re-usable route.
+ * (Along with its: endpoint, action, request validation).
+ */
 export class Route<Spec extends RouteSpec = RouteSpec> {
   constructor(endpoint: RouteEndpointParam, action: RouteAction<Spec>) {
     this.endpoint = typeof endpoint === 'string' ? this.parseEndpoint(endpoint) : endpoint;
