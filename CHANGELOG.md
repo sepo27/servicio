@@ -1,3 +1,12 @@
+## <small>0.8.6 (2026-12-09)</small>
+
+* docs: Update README ([d43d50c](https://github.com/sepo27/servicio/commit/d43d50c))
+* docs: Update README (and include request validation) ([c5e74c4](https://github.com/sepo27/servicio/commit/c5e74c4))
+* docs: Update JDocs ([4fba779](https://github.com/sepo27/servicio/commit/4fba779))
+* feat: Add support for request validation ([6568401](https://github.com/sepo27/servicio/commit/6568401))
+* refactor: Move Route into own module ([3beefa2](https://github.com/sepo27/servicio/commit/3beefa2))
+* chore: Migrate project to Typescript v7.0 ([2cd9212](https://github.com/sepo27/servicio/commit/2cd9212))
+
 ## <small>0.8.5 (2026-12-07)</small>
 
 * README.mddocs: Update README ([a783ab0](https://github.com/sepo27/servicio/commit/a783ab0))
