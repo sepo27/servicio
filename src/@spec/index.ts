@@ -1,1 +1,1 @@
-export * from './tbench/index.js';
+export { TBench } from './bench/TBench.js';

@@ -35,7 +35,7 @@ Restore the prior CommonJS Jest config and spec files, removing `jest.setup.js` 
 Jest runs the specs through the existing CommonJS transform without the ESM bootstrap or dynamic-mock layer.
 - Restore `jest.config.js` and `tsconfig.jest.json` to the CommonJS Jest setup, retaining `isolatedModules: true` for transpilation.
 - Remove `jest.setup.js` and `src/@spec/jestEsm.ts`.
-- Restore the affected `src/main/**/*.spec.ts` files and `src/@spec/tbench/mock/TMock.ts` to their pre-migration versions.
+- Restore the affected `src/main/**/*.spec.ts` files and `../../src/@spec/bench.DEPR` to their pre-migration versions.
 
 ### ✓ Step 2: Add TypeScript 7 as the test precheck
 Every test command completes a TypeScript 7 semantic check before starting Jest.

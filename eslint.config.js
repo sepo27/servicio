@@ -88,7 +88,7 @@ export default [
     },
   },
   {
-    files: ["**/*.spec.ts", "**/@spec/**/*.ts"],
+    files: ["**/*.spec.ts", "**/@spec/**/*.ts", "**/lib/**/*.ts"],
     languageOptions: {
       globals: {
         ...globals.node,

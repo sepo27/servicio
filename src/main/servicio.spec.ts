@@ -1,4 +1,4 @@
-import { TBench } from '../@spec/tbench/TBench.js';
+import { TBench } from '../@spec/index.js';
 import supertest from 'supertest';
 import { svc } from '../index.js';
 import { BadRequestError, HttpStatus, InternalServerError, SuccessResponse } from '../lib/http-meta/index.js';

@@ -19,7 +19,7 @@ describe('makeRouter()', () => {
   it('creates a router by combining RouterX with Express and returns the proxy', () => {
     const
       path = '/foo',
-      irouter = bench.mock.express.getIRouter(),
+      { irouter } = bench.mock.express,
       router = {} as ReturnType<typeof makeRouter>;
 
     const

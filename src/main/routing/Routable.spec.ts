@@ -70,14 +70,14 @@ describe('Routable', () => {
 
   it('useRouter() mounts a nested router at its path', () => {
     const
-      irouterMockParent = bench.mock.express.getIRouter('parent'),
-      irouterMockChild = bench.mock.express.getIRouter('child'),
-      routable = new TestRoutable(irouterMockParent),
-      router = new RouterX('/foo', irouterMockChild);
+      parentIRouterMock = bench.mock.express.irouter,
+      childIRouterMock = bench.mock.express.irouter,
+      routable = new TestRoutable(parentIRouterMock),
+      router = new RouterX('/foo', childIRouterMock);
 
     routable.useRouter(router as Router);
 
-    expect(irouterMockParent.use).toHaveBeenCalledWith(router.path, irouterMockChild);
+    expect(parentIRouterMock.use).toHaveBeenCalledWith(router.path, childIRouterMock);
   });
 });
 

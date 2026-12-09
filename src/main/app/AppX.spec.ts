@@ -9,7 +9,7 @@ describe('AppX', () => {
 
   beforeEach(() => {
     bench = new TBench();
-    expressAppMock = bench.mock.express.getIRouter('app') as unknown as express.Express;
+    expressAppMock = bench.mock.express.irouter as unknown as express.Express;
     app = new AppX(expressAppMock);
   });
 

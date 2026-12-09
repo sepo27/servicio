@@ -1,13 +1,13 @@
-import express from 'express';
-import { MockCache } from './MockCache.js';
-import { ExpressRequestMock, ExpressResponseMock, ExpressRoutableMock } from './types.js';
-import { ExpressMethod } from '../../../lib/express/types.js';
+import { TMockCache } from '../../../../lib/tbench/TMockCache.js';
+import { ExpressIRouterMock, ExpressRequestMock, ExpressResponseMock } from './types.js';
+import { TMock } from '../../../../lib/tbench/types.js';
+import { ExpressMethod } from '../../../../lib/express/types.js';
 
 export class ExpressMock {
-  constructor(private readonly cache: MockCache) {}
+  constructor(private readonly cache: TMockCache) {}
 
   get req(): ExpressRequestMock {
-    return {
+    return this.cache.mockRecord('express.req', {
       get: jest.fn().mockReturnThis(),
       protocol: 'http',
       method: 'GET',
@@ -15,28 +15,28 @@ export class ExpressMock {
       path: '/foo',
       originalUrl: '/foo',
       query: {},
-    } as unknown as ExpressRequestMock;
+    }) as unknown as ExpressRequestMock;
   }
 
   get res(): ExpressResponseMock {
-    return {
+    return this.cache.mockRecord('express.res', {
       status: jest.fn().mockReturnThis(),
       set: jest.fn().mockReturnThis(),
       send: jest.fn().mockReturnThis(),
       on: jest.fn().mockReturnThis(),
 
       statusCode: 200,
-    } as unknown as ExpressResponseMock;
+    }) as unknown as ExpressResponseMock;
   }
 
-  get next(): express.NextFunction {
+  get next(): TMock {
     return this.cache.mock('express.next', () => jest.fn());
   }
 
-  getIRouter(key: string = 'express.routable'): ExpressRoutableMock {
+  get irouter(): ExpressIRouterMock {
     const mock = Object.values(ExpressMethod).reduce((acc, method) => Object.assign(acc, {
       [method]: jest.fn().mockReturnThis(),
     }), {});
-    return this.cache.mockRecord(key, mock) as ExpressRoutableMock;
+    return this.cache.mockRecord('irouter', mock) as ExpressIRouterMock;
   }
 }
