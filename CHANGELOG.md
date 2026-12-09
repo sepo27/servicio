@@ -1,3 +1,8 @@
+## <small>0.9.3 (2026-12-09)</small>
+
+* docs: Update README ([996a832](https://github.com/sepo27/servicio/commit/996a832))
+* test: Refactor out TBench into lib, enhance and cover with tests ([31f0a01](https://github.com/sepo27/servicio/commit/31f0a01))
+
 ## <small>0.9.2 (2026-12-09)</small>
 
 * refactor: Refactor index ([e480ce5](https://github.com/sepo27/servicio/commit/e480ce5))
