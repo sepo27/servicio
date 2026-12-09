@@ -14,7 +14,8 @@
 - fully **reusable routes & routers**
 - route **actions** with **returnable responses**
 - error **handling supporting `http-meta`** errors
-- logging
+- **logging** support
+- **request validation** based on **type definitions**
 
 # Quick Start
 
@@ -156,16 +157,12 @@ router: svc.Router = svc
 ### Request validation
 
 ```typescript
-import typia from 'typia';
 import { svc, HttpStatus, SuccessResponse } from 'servicio'
+import typia from 'typia';
 
 app: svc.App
 
 // Define route spec
-
-type CrateFooBody = {
-  id: string
-}
 
 CreateFooSpec extends svc.RouteSpec {
   request: {
@@ -180,12 +177,12 @@ CreateFooSpec extends svc.RouteSpec {
     }
   }
   
-  response: SuccessResponse<CrateFooBody>
+  response: SuccessResponse<{ id: string }>
 }
 
 // Inline route request validation
 
-app.useRoute<FooSpec>('POST /foo', () => new SuccessResponse({
+app.useRoute<CreateFooSpec>('POST /foo', () => new SuccessResponse({
   status: HttpStatus.CREATED,
   body: { id: '123' },
 }), {
@@ -209,7 +206,9 @@ Yes, looks like long-standing dream of dev came true: to generate route request 
 - it requires Typescript v7 though !
   - (due to enhanced compiler AST API exposed by GO compiler in TSv7)
   - (or perhaps some tooling around can hook up with `typia`; it's out of the scope of Servicio)
-- then `Route` uses validator function to run against request and throw accordingly *(which bubbles up as response error)*
+- then `Route` uses validator function to run against request and throws accordingly *(which bubbles up as response error)*
+
+*:information_source: Typia requires generic type to be concrete one. Therefore not possible (as of now) to hide its call under the hood*
 
 *:information_source: Otherwise, if messing with `typia` is too complex for the project, just pass in validator function complying to `typia.IValidation` interface (see `typia.createValidate`)*
 
