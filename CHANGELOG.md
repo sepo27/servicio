@@ -1,3 +1,7 @@
+## <small>0.9.1 (2026-12-09)</small>
+
+* Update package keywords ([e3a0962](https://github.com/sepo27/servicio/commit/e3a0962))
+
 ## 0.9.0 (2026-12-09)
 
 ## <small>0.8.6 (2026-12-09)</small>
