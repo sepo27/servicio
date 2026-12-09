@@ -64,7 +64,8 @@
     "service",
     "server",
     "framework",
-    "express"
+    "express",
+    "web app"
   ],
   "author": "Sergey Poskachey",
   "license": "ISC"
