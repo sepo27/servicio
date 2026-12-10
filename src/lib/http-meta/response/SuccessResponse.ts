@@ -3,7 +3,6 @@ import { HttpResponse } from './HttpResponse.js';
 import { HttpBody } from '../types.js';
 import { HttpHeaders } from './types.js';
 import { isObj } from '../../common/isType.js';
-import { HttpBody } from '../types.js';
 
 export class SuccessResponse<S extends HttpStatus = HttpStatus.OK, B extends HttpBody = HttpBody> implements HttpResponse {
   constructor();
@@ -23,5 +22,5 @@ export class SuccessResponse<S extends HttpStatus = HttpStatus.OK, B extends Htt
 
   public readonly status: any = HttpStatus.OK;
   public readonly headers?: HttpHeaders;
-  public readonly body: B;
+  public readonly body?: B;
 }

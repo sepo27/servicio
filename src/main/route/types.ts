@@ -10,6 +10,13 @@ import { HttpBody, HttpMethod, HttpResponse } from '../../lib/http-meta/index.js
 export interface RouteSpec {
   request: RouteRequestSpec
   response: RouteResponseSpec
+
+  /*** (OAS) Meta fields ***/
+
+  operationId?: string
+  summary?: string
+  description?: string
+  tags?: any // TODO: ???
 }
 
 // TODO: Re-use from libs ?

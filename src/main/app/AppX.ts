@@ -1,7 +1,13 @@
 import express from 'express';
+import { rapidoc } from '@rapidoc/express';
 import { Routable } from '../routing/Routable.js';
 import { errorHandler } from './errorHandler.js';
 import { logMiddleware, LogMiddlewareOpts } from '../logging/logMiddleware.js';
+import { appSchema } from '../../../.sandbox/api-doc.poc/appSchema.poc.js';
+
+interface UseDocOpts {
+  validateSchema?: boolean
+}
 
 /**
  * Actual Servicio app implementation class.
@@ -27,6 +33,19 @@ export class AppX extends Routable<express.Express> {
    */
   public useLog(opts: LogMiddlewareOpts = {}): this {
     this.irouter.use(logMiddleware(opts));
+    return this;
+  }
+
+  public useDoc({ validateSchema }: UseDocOpts = {}): this {
+    // @ts-ignore: TODO
+    const schema = appSchema(this);
+    this.irouter.get('/doc.json', (req, res) => res.json(schema));
+    this.irouter.use(rapidoc({
+      specUrl: '/doc.json',
+      uiPath: '/doc',
+      title: 'Servicio Sandbox API',
+      head: `<div>TEST HEAD</div>`,
+    }));
     return this;
   }
 }

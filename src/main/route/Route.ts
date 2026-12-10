@@ -1,4 +1,5 @@
 import express from 'express';
+import { IJsonSchemaUnit } from '@typia/interface';
 import { ExpressMethod } from '../../lib/express/types.js';
 import { BadRequestError, HttpMethod } from '../../lib/http-meta/index.js';
 import { RouteAction, RouteEndpoint, RouteEndpointParam, RouteSpec } from './types.js';
@@ -66,10 +67,27 @@ export class Route<Spec extends RouteSpec = RouteSpec> {
     return this;
   }
 
+  public schema(schema: IJsonSchemaUnit<'3.1', Spec>): this {
+    this.$schema = schema;
+    return this;
+  }
+
+  public getSchema(): IJsonSchemaUnit<'3.1', Spec> {
+    if (!this.$schema) {
+      throw new Error(`Route schema '${this}' isn't set`);
+    }
+    return this.$schema;
+  }
+
+  public toString(): string {
+    return [this.endpoint.method, this.endpoint.path].join(' ');
+  }
+
   /*** Private ***/
 
   private requestHandler: express.RequestHandler | null = null;
   private reqValidator: TypiaValiator<Spec['request']> | null = null;
+  private $schema?: IJsonSchemaUnit<'3.1', Spec>;
 
   private parseEndpoint(endpoint: string): RouteEndpoint {
     const match = endpoint.match(stringEndpointPattern);
@@ -83,6 +101,10 @@ export class Route<Spec extends RouteSpec = RouteSpec> {
   }
 
   private validateRequest(req: ServicioRequest) {
+    if (req.body) {
+      req.log?.debug('Request body', req.body);
+    }
+
     if (this.reqValidator) {
       const validation: IValidation<Spec['request']> = this.reqValidator(req);
 
