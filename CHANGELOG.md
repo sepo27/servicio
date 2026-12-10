@@ -1,3 +1,7 @@
+## <small>0.9.4 (2026-12-10)</small>
+
+* docs: Add README TOC ([93120d8](https://github.com/sepo27/servicio/commit/93120d8))
+
 ## <small>0.9.3 (2026-12-09)</small>
 
 * docs: Update README ([996a832](https://github.com/sepo27/servicio/commit/996a832))
