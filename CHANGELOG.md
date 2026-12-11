@@ -1,3 +1,7 @@
+## 0.10.0 (2026-12-11)
+
+* fix: Ensure Servicio usable ([f00d75c](https://github.com/sepo27/servicio/commit/f00d75c))
+
 ## <small>0.9.4 (2026-12-10)</small>
 
 * docs: Add README TOC ([93120d8](https://github.com/sepo27/servicio/commit/93120d8))
