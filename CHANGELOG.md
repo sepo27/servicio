@@ -1,3 +1,7 @@
+## <small>0.10.2 (2026-12-11)</small>
+
+* fix: Fix svc.Route generic type ([fb27c6d](https://github.com/sepo27/servicio/commit/fb27c6d))
+
 ## <small>0.10.1 (2026-12-11)</small>
 
 * fix: Expose RouteSpec ([5a3683a](https://github.com/sepo27/servicio/commit/5a3683a))
