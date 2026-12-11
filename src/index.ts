@@ -16,7 +16,7 @@ export namespace svc {
 
   // Types
   export type App = AppType;
-  export type Route = RouteClass;
+  export type Route<S extends RouteSpec = RouteSpec> = RouteClass<S>;
   export type RouteSpec = RouteSpecType;
   export type Router = RouterType;
   export type Request = ServicioRequest;
