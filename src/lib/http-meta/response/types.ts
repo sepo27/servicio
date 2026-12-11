@@ -1,4 +1,2 @@
-import { LooseObject } from '../../common/types.js';
-
-export type DefaultHttpResponseBody = LooseObject;
-export type HttpHeaders = LooseObject;
+export type DefaultHttpResponseBody = Record<string, any>;
+export type HttpHeaders = Record<string, any>; // TODO: use NodeJS proper response headers list ?

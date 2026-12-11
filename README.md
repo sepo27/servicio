@@ -22,7 +22,8 @@
 # Status
 
 **:warning: ACTIVE DEVELOPMENT :warning:**  
-*(MINOR version bumps may be actually MAJOR)*
+*(MINOR version bumps may be actually MAJOR)*  
+**(Though already covered with tests)**
 
 # What
 
@@ -43,8 +44,6 @@
 **Install**
 ```shell
 pnpm install @sepo27/servicio
-
-# MIND to install peer dependencies as well (i.e. Express JS) !
 ```
 
 **Use**

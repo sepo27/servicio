@@ -3,19 +3,20 @@ import { HttpStatus } from './httpStatus.js';
 import { HttpResponse } from './HttpResponse.js';
 import { isObj } from '../../common/isType.js';
 
-type Params<B = DefaultHttpResponseBody> = [] | [HttpStatus] | [HttpResponse<B>];
+type Params<B = DefaultHttpResponseBody, S extends HttpStatus = HttpStatus> =
+  [] | [S] | [HttpResponse<B> & { status: S }];
 
 const DEFAULT_STATUS = HttpStatus.OK;
 
-export class SuccessResponse<B = DefaultHttpResponseBody> implements HttpResponse<B> {
-  constructor(...args: Params<B>) {
+export class SuccessResponse<B = DefaultHttpResponseBody, S extends HttpStatus = HttpStatus> implements HttpResponse<B> {
+  constructor(...args: Params<B, S>) {
     const { status, headers, body } = extractArgs(args);
-    this.status = status;
+    this.status = status as S;
     this.headers = headers;
     this.body = body;
   }
 
-  public readonly status: HttpStatus = HttpStatus.OK;
+  public readonly status: S = HttpStatus.OK as S;
   public readonly headers?: HttpHeaders;
   public readonly body?: B;
 }

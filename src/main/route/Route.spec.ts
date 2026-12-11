@@ -1,7 +1,7 @@
 import { ExpressMethod } from '../../lib/express/types.js';
 import { BadRequestError, HttpMethod, HttpStatus, SuccessResponse } from '../../lib/http-meta/index.js';
 import { TBench } from '../../@spec/index.js';
-import { RouteAction, RouteEndpoint } from './types.js';
+import { RouteAction, RouteEndpoint, RouteSpec } from './types.js';
 import { Route } from './Route.js';
 
 describe('Route', () => {
@@ -33,6 +33,16 @@ describe('Route', () => {
     expect(route.endpoint).toEqual({ method: HttpMethod.PUT, path: '/bar/:id' });
     expect(route.path).toBe('/bar/:id');
     expect(route.method).toBe(ExpressMethod.PUT);
+  });
+
+  it('accepts a default success response for a route with a literal OK status', () => {
+    interface OkRouteSpec extends RouteSpec {
+      response: { status: HttpStatus.OK }
+    }
+
+    const route = new Route<OkRouteSpec>('GET /foo', () => new SuccessResponse());
+
+    expect(route).toBeInstanceOf(Route);
   });
 
   it('throws for invalid endpoint strings', () => {

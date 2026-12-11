@@ -1,10 +1,9 @@
 import { HttpResponse } from '../HttpResponse.js';
 import { DefaultHttpResponseBody, HttpHeaders } from '../types.js';
 import { HttpErrorStatus, httpStatusText } from '../httpStatus.js';
-import { LooseObject } from '../../../common/types.js';
 
 export interface HttpErrorOpts<B = any> {
-  headers?: LooseObject
+  headers?: HttpHeaders
   body?: B
   message?: string
 }

@@ -1,4 +1,4 @@
-import { toCamelCase } from '../../common/string.js';
+import { toPascalCase } from '../../common/string.js';
 
 /**
  * HTTP Status Codes enum.
@@ -144,6 +144,6 @@ export const httpStatusText = (statusCode: HttpStatus): string => {
 
   return HttpStatus[statusCode]
     .split('_')
-    .map(toCamelCase)
+    .map(toPascalCase)
     .join(' ');
 };
