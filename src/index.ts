@@ -1,6 +1,7 @@
 import { makeApp, makeRoute, makeRouter } from './main/factories/index.js';
 import type { App as AppType } from './main/app/App.js';
 import { Route as RouteClass } from './main/route/Route.js';
+import { RouteSpec as RouteSpecType } from './main/route/types.js';
 import type { Router as RouterType } from './main/routing/Router.js';
 import { ServicioRequest } from './main/types.js';
 import { Logger as LoggerInterface, LoggerFactory as LoggerFactoryInterface } from './main/logging/types.js';
@@ -16,6 +17,7 @@ export namespace svc {
   // Types
   export type App = AppType;
   export type Route = RouteClass;
+  export type RouteSpec = RouteSpecType;
   export type Router = RouterType;
   export type Request = ServicioRequest;
   export type Logger = LoggerInterface;
