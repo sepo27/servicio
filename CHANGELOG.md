@@ -1,3 +1,7 @@
+## <small>0.10.1 (2026-12-11)</small>
+
+* fix: Expose RouteSpec ([5a3683a](https://github.com/sepo27/servicio/commit/5a3683a))
+
 ## 0.10.0 (2026-12-11)
 
 * fix: Ensure Servicio usable ([f00d75c](https://github.com/sepo27/servicio/commit/f00d75c))
