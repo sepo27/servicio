@@ -1,8 +1,9 @@
 import { HttpStatus } from './httpStatus.js';
-import { HttpHeaders, DefaultHttpResponseBody } from './types.js';
+import { HttpHeaders } from './types.js';
+import { HttpBody } from '../types.js';
 
-export interface HttpResponse<B = DefaultHttpResponseBody> {
+export interface HttpResponse {
   readonly status: HttpStatus
   readonly headers?: HttpHeaders
-  readonly body?: B
+  readonly body?: HttpBody
 }

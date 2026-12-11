@@ -1,6 +1,7 @@
 import { HttpResponse } from '../HttpResponse.js';
-import { DefaultHttpResponseBody, HttpHeaders } from '../types.js';
+import { HttpHeaders } from '../types.js';
 import { HttpErrorStatus, httpStatusText } from '../httpStatus.js';
+import { HttpBody } from '../../types.js';
 
 export interface HttpErrorOpts<B = any> {
   headers?: HttpHeaders
@@ -8,7 +9,7 @@ export interface HttpErrorOpts<B = any> {
   message?: string
 }
 
-export class HttpError<B = DefaultHttpResponseBody> extends Error implements HttpResponse<B> {
+export class HttpError<B extends HttpBody = HttpBody> extends Error implements HttpResponse {
   constructor(status: HttpErrorStatus, opts: HttpErrorOpts<B> = {}) {
     super(makeMessage(status, opts));
 
