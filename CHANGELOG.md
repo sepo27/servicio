@@ -1,3 +1,8 @@
+## <small>0.10.3 (2026-12-12)</small>
+
+* docs: Update README ([46b7a82](https://github.com/sepo27/servicio/commit/46b7a82))
+* fix: Fix types ([61db51a](https://github.com/sepo27/servicio/commit/61db51a))
+
 ## <small>0.10.2 (2026-12-11)</small>
 
 * fix: Fix svc.Route generic type ([fb27c6d](https://github.com/sepo27/servicio/commit/fb27c6d))
