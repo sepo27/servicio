@@ -6,16 +6,15 @@
 - [What](#what)
 - [Quick Start](#quick-start)
 - [Usage](#usage)
-  - [Common cases](#common-cases)
-    - [Reusable routes](#reusable-routes)
-    - [Router](#router)
-    - [Nested Router](#nested-router)
-    - [Chainable methods](#chainable-methods)
-    - [Request validation](#request-validation)
-  - [Express wrappers](#express-wrappers)
-  - [Http Meta](#http-meta)
+  - [Reusable routes](#reusable-routes)
+  - [Router](#router)
+  - [Nested Router](#nested-router)
+  - [Chainable methods](#chainable-methods)
+  - [Request validation](#request-validation)
   - [Error handling](#error-handling)
   - [Logging](#logging)
+  - [Express wrappers](#express-wrappers)
+  - [Http Meta](#http-meta)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -74,9 +73,7 @@ app.listen(3000, () => {
 
 # Usage
 
-## Common cases
-
-### Reusable routes
+## Reusable routes
 
 ```typescript
 import { svc, SuccessResponse } from '@sepo27/servicio'
@@ -88,7 +85,7 @@ const fooRoute: svc.Route = svc.route('GET /foo', () => new SuccessResponse())
 app.useRoute(fooRoute)
 ```
 
-### Router
+## Router
 
 ```typescript
 import { svc, SuccessResponse, HttpStatus } from '@sepo27/servicio'
@@ -111,7 +108,7 @@ router.use(...)
 app.useRouter(router)
 ```
 
-### Nested Router
+## Nested Router
 
 ```typescript
 import { svc, SuccessResponse, HttpStatus } from '@sepo27/servicio'
@@ -154,7 +151,7 @@ app.useRouter(router)
 
 *:information_source: Mind `mergeParams` option to handle params in sub-routers (see [here](https://expressjs.com/en/5x/guide/routing/#expressrouter))*  
 
-### Chainable methods
+## Chainable methods
 
 ```typescript
 // Methods in svc.App / svc.Router are chaniable
@@ -174,7 +171,7 @@ router: svc.Router = svc
   .use()
 ```
 
-### Request validation
+## Request validation
 
 ```typescript
 import { svc, HttpStatus, SuccessResponse } from 'servicio'
@@ -184,7 +181,7 @@ app: svc.App
 
 // Define route spec
 
-CreateFooSpec extends svc.RouteSpec {
+interface CreateFooSpec extends svc.RouteSpec {
   request: {
     query?: {
       debug?: boolean
@@ -197,12 +194,17 @@ CreateFooSpec extends svc.RouteSpec {
     }
   }
   
-  response: SuccessResponse<{ id: string }>
+  response: {
+    status: HttpStatus.CREATED
+    body: {
+      id: string
+    }
+  }
 }
 
 // Inline route request validation
 
-app.useRoute<CreateFooSpec>('POST /foo', () => new SuccessResponse({
+app.useRoute<CreateFooSpec>('POST /foo', () => ({
   status: HttpStatus.CREATED,
   body: { id: '123' },
 }), {
@@ -233,16 +235,6 @@ Yes, looks like long-standing dream of dev came true: to generate route request 
 
 *:information_source: Otherwise, if messing with `typia` is too complex for the project, just pass in validator function complying to `typia.IValidation` interface (see `typia.createValidate`)*
 
-## Express wrappers
-
-Both `svc.app()` and `svc.router()` are factories returning "mixin" objects with `express.Express` and `express.Router` respectively.  
-Implemented using Javascript `Proxy` solution.  
-
-## Http Meta
-
-A library *(re-exported from `servicio`)* exposing HTTP meta interfaces (HTTP method, status codes, response classes etc).  
-See respective Typescript definitions.
-
 ## Error handling
 
 [Express error handling](https://expressjs.com/en/5x/guide/error-handling/) is supported out of the box.  
@@ -258,7 +250,7 @@ const app = svc.app();
 app.useErrorHandler();
 ```
 
-**:warning: `useErrorHandler()` has to be called at the end same way as any other express error handler.**  
+**:warning: `useErrorHandler()` has to be called at the end same way as any other express error handler.**
 
 **:warning: Servicio default error handler does not pass through !  
 So any error *(and in-fact other)* handler used below `useErrorHandler()` won't be called.  
@@ -300,3 +292,13 @@ app.useRoute()
 - based on NodeJS `Console`
 - color logs (depending on log level)
 - supports per-request debugging with `?debug` query parameter
+
+## Express wrappers
+
+Both `svc.app()` and `svc.router()` are factories returning "mixin" objects with `express.Express` and `express.Router` respectively.  
+Implemented using Javascript `Proxy` solution.  
+
+## Http Meta
+
+A library *(re-exported from `servicio`)* exposing HTTP meta interfaces (HTTP method, status codes, response classes etc).  
+See respective Typescript definitions.
