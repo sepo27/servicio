@@ -53,6 +53,21 @@ fi
 
 if [[ `grepSrcFiles "ts"` ]]; then
   infom "Running tests ... "
-  pnpm test:base -o || exit 1
+
+  # Run main tests and route-spec in parallel (to save some time)
+  # (As route spec tests require route schema compilation with ttsc)
+
+  pnpm test:base -o & mainTestsPid=$!
+  pnpm test:route-spec & routeSpecPid=$!
+
+  wait "$mainTestsPid"
+  mainTestsStatus=$?
+  wait "$routeSpecPid"
+  routeSpecStatus=$?
+
+  if [[ $mainTestsStatus -ne 0 || $routeSpecStatus -ne 0 ]]; then
+    exit 1
+  fi
+
   println "🮱"
 fi

@@ -7,10 +7,12 @@
   "types": "./dist/src/index.d.ts",
   "scripts": {
     "build": "tsc -p ./tsconfig.build.json",
+    "build:route-spec": "ttsc -p ./tsconfig.route-spec.json",
     "lint:base": "eslint -c ./eslint.config.js",
     "lint": "pnpm lint:base ./src",
     "typecheck": "node ./node_modules/@typescript/native/bin/tsc --noEmit -p ./tsconfig.json",
     "test:base": "pnpm typecheck && jest -c ./jest.config.js",
+    "test:route-spec": "pnpm typecheck && pnpm build:route-spec && NODE_OPTIONS=--experimental-vm-modules jest -c jest.route-spec.config.js",
     "test": "pnpm test:base ./src",
     "readme-toc": "doctoc README.md --title '# Contents'",
     "server.sand": "ttsx .sandbox/server",

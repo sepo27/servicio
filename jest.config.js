@@ -13,7 +13,7 @@ const config = {
   },
   injectGlobals: true,
   testMatch: ['**/*.spec.ts'],
-  testPathIgnorePatterns: ['\\.bak[/\\\\]'],
+  testPathIgnorePatterns: ['\\.bak[/\\\\]', 'src/main/@specs/servicio-route-spec\\.spec\\.ts$'],
   setupFilesAfterEnv: ['jest-extended/all'],
 };
 
