@@ -43,6 +43,9 @@
 **Install**
 ```shell
 pnpm install @sepo27/servicio
+
+# For Typescript dev runtime install dev dependencies additionally
+pnpm install @types/express typia -D
 ```
 
 **Use**

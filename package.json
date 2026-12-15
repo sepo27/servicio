@@ -26,8 +26,15 @@
     "CHANGELOG.md"
   ],
   "dependencies": {
-    "express": "^5.3.0",
+    "express": "^5.3.0"
+  },
+  "peerDependencies": {
     "typia": "^15.5.0"
+  },
+  "peerDependenciesMeta": {
+    "typia": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@commitlint/cli": "^21.2.4",
