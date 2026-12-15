@@ -1,6 +1,9 @@
 import { ServicioRequest } from '../types.js';
 import { IncomingHttpHeaders } from 'node:http';
 import { HttpBody, HttpMethod, HttpResponse } from '../../lib/http-meta/index.js';
+import { ExpressReqParamsDictionary, ExpressReqQuery } from '../../lib/express/types.js';
+import typia from 'typia';
+import { APP_SCHEMA_VERSION } from '../schema/types.js';
 
 /**
  * Route specification describing Request -> Response mapping per-route.
@@ -8,17 +11,19 @@ import { HttpBody, HttpMethod, HttpResponse } from '../../lib/http-meta/index.js
  * As well as to validate route request (requires `typia`).
  */
 export interface RouteSpec {
-  request: RouteRequestSpec
+  request?: RouteRequestSpec
   response: RouteResponseSpec
+  otherResponses?: RouteResponseSpec[]
 }
 
-// TODO: Re-use from libs ?
 interface RouteRequestSpec {
-  params?: any // TODO: express.ParamsDictionary ???
+  params?: ExpressReqParamsDictionary
 
-  query?: any // TODO: should be express.Query ???
+  query?: ExpressReqQuery
 
   headers?: IncomingHttpHeaders
+
+  // TODO: cookies ?
 
   body?: HttpBody
 }
@@ -42,3 +47,5 @@ export type RouteEndpointParam = RouteEndpoint | string;
  */
 export type RouteAction<Spec extends RouteSpec> =
   (req: ServicioRequest & Spec['request']) => Spec['response'] | Promise<Spec['response']>;
+
+export type RouteSchema<S extends RouteSpec> = typia.IJsonSchemaUnit<typeof APP_SCHEMA_VERSION, S>;

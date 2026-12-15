@@ -1,0 +1,7 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./dist.typia.spec"
+  },
+  "include": ["./src/main/@specs/*.typia.spec.ts"]
+}

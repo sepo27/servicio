@@ -14,6 +14,7 @@ export class TMockBag {
   public reset(): void {
     this.cache.reset();
     jest.clearAllMocks();
+    jest.restoreAllMocks();
   }
 
   protected cache: TMockCache;

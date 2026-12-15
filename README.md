@@ -13,6 +13,8 @@
   - [Request validation](#request-validation)
   - [Error handling](#error-handling)
   - [Logging](#logging)
+  - [API Doc](#api-doc)
+    - [Doc Options](#doc-options)
   - [Express wrappers](#express-wrappers)
   - [Http Meta](#http-meta)
 
@@ -44,8 +46,8 @@
 ```shell
 pnpm install @sepo27/servicio
 
-# For Typescript dev runtime install dev dependencies additionally
-pnpm install @types/express typia -D
+# Additional dev dependencies for Typescript dev runtime
+pnpm install @types/express typia openapi3-ts -D
 ```
 
 **Use**
@@ -184,7 +186,7 @@ app: svc.App
 
 // Define route spec
 
-interface CreateFooSpec extends svc.RouteSpec {
+interface CreateFooSpec {
   request: {
     query?: {
       debug?: boolean
@@ -295,6 +297,65 @@ app.useRoute()
 - based on NodeJS `Console`
 - color logs (depending on log level)
 - supports per-request debugging with `?debug` query parameter
+
+## API Doc
+
+Usage
+
+```typescript
+import typia from 'tyipa'
+
+app: svc.App
+
+interface Spec {
+  response: { status: 200 }
+}
+
+route = svc
+  .route<Spec>('GET /foo', () => new SuccessResponse())
+  .setSchema(tyipa.json.schema<Spec>())
+
+app
+  // Add route normally
+  .useRoute(route)
+  // Expose /doc.json and /doc endpoints to render API Doc UI
+  .useDoc(opts: DocOpts = {})
+```
+
+Servicio supports rendering API Doc from Typescript types alone !  
+The `App`, holding added `Route`s and `Router`s along with `Route` schemas is compiled into Open API Schema (v3.1).  
+Which is then fed into OAS renderer ([RapiDoc](https://www.npmjs.com/package/rapidoc)).  
+The API Doc rendering is configured with many options.
+
+### Doc Options
+
+```typescript
+interface DocOpts {
+  /**
+   * URI of App Schema (OAS v3.1) endpoint.
+   * (Alawys rendered by default as of now).
+   * (Default: '/doc.json').
+   */
+  jsonDocUri?: string
+
+  /**
+   * URI (path) Of App API Doc itself.
+   * (Default: '/doc')
+   */
+  docUri?: string
+
+  /**
+   * Page title (i.e. browser tab title; for now).
+   */
+  title?: string
+
+  /**
+   * Top level OAS fields.
+   * (See here: https://spec.openapis.org/oas/v3.2.1.html#openapi-object).
+   */
+  schemaPatch?: SchemaPatch
+}
+```
 
 ## Express wrappers
 

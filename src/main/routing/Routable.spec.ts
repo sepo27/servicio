@@ -79,6 +79,25 @@ describe('Routable', () => {
 
     expect(parentIRouterMock.use).toHaveBeenCalledWith(router.path, childIRouterMock);
   });
+
+  it('exposes used routes', () => {
+    const routable = new TestRoutable(bench.mock.express.irouter);
+    const route = new Route('GET /', () => new SuccessResponse());
+
+    routable.useRoute(route);
+
+    expect(routable.usedRoutes).toEqual([route]);
+  });
+
+  it('exposes used routers', () => {
+    const
+      routable = new TestRoutable(bench.mock.express.irouter),
+      router = new RouterX('/foo', {} as any);
+
+    routable.useRouter(router as Router);
+
+    expect(routable.usedRouters).toEqual([router]);
+  });
 });
 
 class TestRoutable extends Routable<express.IRouter> {

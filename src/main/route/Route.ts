@@ -1,7 +1,7 @@
 import express from 'express';
 import { ExpressMethod } from '../../lib/express/types.js';
 import { BadRequestError, HttpMethod } from '../../lib/http-meta/index.js';
-import { RouteAction, RouteEndpoint, RouteEndpointParam, RouteSpec } from './types.js';
+import { RouteAction, RouteEndpoint, RouteEndpointParam, RouteSchema, RouteSpec } from './types.js';
 import { TypiaValiator } from '../../lib/typia/types.js';
 import { IValidation } from 'typia';
 import { ServicioRequest } from '../types.js';
@@ -66,10 +66,32 @@ export class Route<Spec extends RouteSpec = RouteSpec> {
     return this;
   }
 
+  /**
+   * Set route schema (used by API Doc renderer).
+   *
+   * @param schema
+   */
+  public setSchema(schema: RouteSchema<Spec>): this {
+    this.$schema = schema;
+    return this;
+  }
+
+  /**
+   * Get route schema.
+   */
+  public get schema(): RouteSchema<Spec> | undefined {
+    return this.$schema;
+  }
+
+  public toString(): string {
+    return `${this.endpoint.method} ${this.endpoint.path}`;
+  }
+
   /*** Private ***/
 
   private requestHandler: express.RequestHandler | null = null;
   private reqValidator: TypiaValiator<Spec['request']> | null = null;
+  private $schema?: RouteSchema<Spec>;
 
   private parseEndpoint(endpoint: string): RouteEndpoint {
     const match = endpoint.match(stringEndpointPattern);

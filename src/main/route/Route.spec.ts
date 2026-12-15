@@ -1,7 +1,7 @@
 import { ExpressMethod } from '../../lib/express/types.js';
 import { BadRequestError, HttpMethod, HttpStatus, SuccessResponse } from '../../lib/http-meta/index.js';
 import { TBench } from '../../@spec/index.js';
-import { RouteAction, RouteEndpoint, RouteSpec } from './types.js';
+import { RouteAction, RouteEndpoint, RouteSchema, RouteSpec } from './types.js';
 import { Route } from './Route.js';
 
 describe('Route', () => {
@@ -191,6 +191,22 @@ describe('Route', () => {
     expect(expectedErr).toMatchObject({
       body: expectedErrResBody,
     });
+  });
+
+  it('exposes schema setter and getter', () => {
+    const schema = {};
+    const route = new Route('GET /foo', () => new SuccessResponse())
+      .setSchema(schema as RouteSchema<any>);
+
+    expect(route.schema).toBe(schema);
+    // @ts-ignore
+    expect(() => { route.schema = ''; })
+      .toThrow(new Error('Cannot set property schema of [object Object] which has only a getter'));
+    expect(route).toBeInstanceOf(Route);
+  });
+
+  it('toString() prints endpoint string version', () => {
+    expect(`${new Route('GET /foo', () => new SuccessResponse())}`).toBe('GET /foo');
   });
 
   /*** Private ***/

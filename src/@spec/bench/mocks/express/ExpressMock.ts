@@ -23,6 +23,7 @@ export class ExpressMock {
       status: jest.fn().mockReturnThis(),
       set: jest.fn().mockReturnThis(),
       send: jest.fn().mockReturnThis(),
+      json: jest.fn().mockReturnThis(),
       on: jest.fn().mockReturnThis(),
 
       statusCode: 200,

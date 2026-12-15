@@ -38,3 +38,12 @@ export enum ExpressMethod {
   UNLOCK = 'unlock',
   UNSUBSCRIBE = 'unsubscribe',
 }
+
+export interface ExpressReqParamsDictionary {
+  [key: string]: string | string[]
+  [key: number]: string
+}
+
+export interface ExpressReqQuery {
+  [key: string]: undefined | string | ExpressReqQuery | (string | ExpressReqQuery)[]
+}

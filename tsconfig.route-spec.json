@@ -1,7 +1,0 @@
-{
-  "extends": "./tsconfig.json",
-  "compilerOptions": {
-    "outDir": "./dist-route-spec-test"
-  },
-  "include": ["./src/main/@specs/servicio-route-spec.spec.ts"]
-}

@@ -58,7 +58,7 @@ if [[ `grepSrcFiles "ts"` ]]; then
   # (As route spec tests require route schema compilation with ttsc)
 
   pnpm test:base -o & mainTestsPid=$!
-  pnpm test:route-spec & routeSpecPid=$!
+  pnpm test:typia & routeSpecPid=$!
 
   wait "$mainTestsPid"
   mainTestsStatus=$?

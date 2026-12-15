@@ -3,6 +3,11 @@ import supertest from 'supertest';
 import { svc } from '../../index.js';
 import { BadRequestError, HttpStatus, InternalServerError, SuccessResponse } from '../../lib/http-meta/index.js';
 import express from 'express';
+import { rapidoc } from '@rapidoc/express';
+import { AppSchemaMaker } from '../schema/AppSchemaMaker.js';
+import { AppSchema } from '../schema/types.js';
+
+jest.mock('@rapidoc/express', () => ({ rapidoc: jest.fn() }));
 
 /**
  * Integration tests for Servicio app.
@@ -63,6 +68,43 @@ describe('servicio', () => {
       .expect(res => {
         expect(res.body).toEqual(response.body);
       });
+  });
+
+  it('exposes API schema via JSON endpoint', async () => {
+    const
+      appSchemaStub: AppSchema = {
+        openapi: '3.1.0',
+        info: { title: 'Test API', version: '1.0.0' },
+      },
+      makeMock = jest.spyOn(AppSchemaMaker.prototype, 'make').mockReturnValue(appSchemaStub),
+      rapidocMiddleware: ReturnType<typeof rapidoc> = (_req, res) => {
+        res.statusCode = HttpStatus.OK;
+        res.end();
+      };
+
+    jest.mocked(rapidoc).mockReturnValue(rapidocMiddleware);
+    app.useDoc();
+
+    await agent
+      .get('/doc.json')
+      .expect(HttpStatus.OK)
+      .expect(res => expect(res.body).toEqual(appSchemaStub));
+
+    expect(makeMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('exposes API documentation UI endpoint', async () => {
+    const rapidocMiddleware: ReturnType<typeof rapidoc> = (_req, res) => {
+      res.statusCode = HttpStatus.OK;
+      res.end();
+    };
+
+    jest.mocked(rapidoc).mockReturnValue(rapidocMiddleware);
+    app.useDoc();
+
+    await agent
+      .get('/doc')
+      .expect(HttpStatus.OK);
   });
 
   it('handles simple route and middleware', async () => {
