@@ -1,3 +1,9 @@
+## 0.11.0 (2026-12-16)
+
+* feat: Reorg dependencies ([ba5c099](https://github.com/sepo27/servicio/commit/ba5c099))
+* chore: Write SSN to Typescript Agent skill ([2732454](https://github.com/sepo27/servicio/commit/2732454))
+* test: Setup Route spec integration tests ([cab36d6](https://github.com/sepo27/servicio/commit/cab36d6))
+
 ## <small>0.10.3 (2026-12-12)</small>
 
 * docs: Update README ([46b7a82](https://github.com/sepo27/servicio/commit/46b7a82))
