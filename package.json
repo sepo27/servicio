@@ -1,7 +1,7 @@
 {
   "name": "@sepo27/servicio",
   "description": "Backend Service Frame",
-  "version": "0.11.0",
+  "version": "0.11.1",
   "type": "module",
   "main": "./dist/src/index.js",
   "types": "./dist/src/index.d.ts",
@@ -41,7 +41,6 @@
     "@typescript-eslint/parser": "^8.72.1",
     "@typescript/native": "npm:typescript@^7.0.2",
     "@typia/utils": "^15.5.0",
-    "typia": "^15.5.0",
     "conventional-changelog": "^8.1.3",
     "doctoc": "^2.5.0",
     "eslint": "^10.14.0",
@@ -54,7 +53,8 @@
     "ts-jest": "^29.4.15",
     "tsx": "^4.23.15",
     "ttsc": "^0.39.3",
-    "typescript": "npm:@typescript/typescript6@^6.0.2"
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "typia": "^15.5.0"
   },
   "devEngines": {
     "packageManager": {

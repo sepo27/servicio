@@ -1,3 +1,8 @@
+## <small>0.11.1 (2026-12-16)</small>
+
+* feat: Deop peer dependencies ([fb29987](https://github.com/sepo27/servicio/commit/fb29987))
+* test: Fix route spec test ([a68695f](https://github.com/sepo27/servicio/commit/a68695f))
+
 ## 0.11.0 (2026-12-16)
 
 * feat: Reorg dependencies ([ba5c099](https://github.com/sepo27/servicio/commit/ba5c099))
