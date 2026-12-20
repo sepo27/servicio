@@ -1,3 +1,8 @@
+## <small>0.12.1 (2026-12-20)</small>
+
+* docs: Add other JDocs ([814e883](https://github.com/sepo27/servicio/commit/814e883))
+* docs: Add JDocs to Route ([b3de2ae](https://github.com/sepo27/servicio/commit/b3de2ae))
+
 ## 0.12.0 (2026-12-20)
 
 * feat: Add support for API Doc ([f03cb19](https://github.com/sepo27/servicio/commit/f03cb19))
