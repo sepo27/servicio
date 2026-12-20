@@ -1,3 +1,7 @@
+## <small>0.12.2 (2026-12-20)</small>
+
+* docs: Update README request validation description ([9a27ff3](https://github.com/sepo27/servicio/commit/9a27ff3))
+
 ## <small>0.12.1 (2026-12-20)</small>
 
 * docs: Add other JDocs ([814e883](https://github.com/sepo27/servicio/commit/814e883))
