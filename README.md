@@ -226,18 +226,17 @@ app.useRoute<CreateFooSpec>(fooRoute)
 ```
 
 Huh :thinking: :question:  
-Yes, looks like long-standing dream of dev came true: to generate route request validation from types along.  
+Yes, looks like long-standing dream of dev came true: to generate route request validation from types alone.  
 
 **How it works**
-- [typia](https://www.npmjs.com/package/typia) generates & injects stuff *(request validator function in this case)* **compile time** (from TS definitions)
-  - (extra validation rules as max-len / format / etc are supported as well; checkout [here](https://typia.io/docs/validators/validate/#reusable-factories) for e.g.)
+- [typia](https://www.npmjs.com/package/typia) generates & injects request validation function from TS types
 - it requires Typescript v7 though !
   - (due to enhanced compiler AST API exposed by GO compiler in TSv7)
   - (or perhaps some tooling around can hook up with `typia`; it's out of the scope of Servicio)
-- then `Route` uses validator function to run against request and throws accordingly *(which bubbles up as response error)*
+- then `Route` uses compiled & stored request validator to verify against request
 
-*:information_source: Typia requires generic type to be concrete one. Therefore not possible (as of now) to hide its call under the hood*
-
+*:information_source: (extra validation rules as max-len / format / etc are supported as well; checkout [here](https://typia.io/docs/validators/validate/#reusable-factories) for e.g.)*  
+*:information_source: Typia requires generic type to be concrete one. Therefore not possible (as of now) to hide its call under the hood*  
 *:information_source: Otherwise, if messing with `typia` is too complex for the project, just pass in validator function complying to `typia.IValidation` interface (see `typia.createValidate`)*
 
 ## Error handling
