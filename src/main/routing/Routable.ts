@@ -18,6 +18,11 @@ export abstract class Routable<I extends express.IRouter> {
   public readonly usedRoutes: Route<any>[] = [];
   public readonly usedRouters: Router[] = [];
 
+  /**
+   * Attach Route instance.
+   *
+   * @param args
+   */
   public useRoute<Spec extends RouteSpec = RouteSpec>(...args: UseRouteParams<Spec>): this {
     const route = args.length === 1 ? args[0] : makeRoute(args[0], args[1]);
 
@@ -32,12 +37,21 @@ export abstract class Routable<I extends express.IRouter> {
     return this;
   }
 
+  /**
+   * Attach Router instance.
+   *
+   * @param router
+   */
   public useRouter(router: Router): this {
     this.irouter.use(router.path, router.irouter);
     this.usedRouters.push(router);
     return this;
   }
 
+  /**
+   * Internal router (of express.IRouter type).
+   * Exposed for specs.
+   */
   public get irouter(): I {
     return this.irouterInstance;
   }

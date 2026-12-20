@@ -1,5 +1,8 @@
 import express from 'express';
 
+/**
+ * Common Logger interface.
+ */
 export interface Logger {
   info(...args: any[]): void
   warn(...args: any[]): void
