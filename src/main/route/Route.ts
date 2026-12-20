@@ -25,14 +25,24 @@ export class Route<Spec extends RouteSpec = RouteSpec> {
   public readonly endpoint: RouteEndpoint;
   public readonly action: RouteAction<Spec>;
 
+  /**
+   * Endpoint path.
+   */
   get path(): string {
     return this.endpoint.path;
   }
 
+  /**
+   * Endpoint method (lowercased).
+   */
   get method(): ExpressMethod {
     return this.endpoint.method.toLowerCase() as ExpressMethod;
   }
 
+  /**
+   * Getter to return Express handler.
+   * Wraps Route action logic (with request validation / etc).
+   */
   get handler(): express.RequestHandler {
     if (this.requestHandler) {
       return this.requestHandler;
@@ -61,6 +71,9 @@ export class Route<Spec extends RouteSpec = RouteSpec> {
     return this.requestHandler;
   }
 
+  /**
+   * Set request validator.
+   */
   public validate<T extends Spec['request'] = Spec['request']>(validator: TypiaValiator<T>) {
     this.reqValidator = validator;
     return this;
