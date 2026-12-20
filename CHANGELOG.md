@@ -1,3 +1,7 @@
+## 0.12.0 (2026-12-20)
+
+* feat: Add support for API Doc ([f03cb19](https://github.com/sepo27/servicio/commit/f03cb19))
+
 ## <small>0.11.1 (2026-12-16)</small>
 
 * feat: Deop peer dependencies ([fb29987](https://github.com/sepo27/servicio/commit/fb29987))
