@@ -1,3 +1,7 @@
+## <small>0.12.3 (2026-12-23)</small>
+
+* feat: Update HttpBody to be any ([9de7286](https://github.com/sepo27/servicio/commit/9de7286))
+
 ## <small>0.12.2 (2026-12-20)</small>
 
 * docs: Update README request validation description ([9a27ff3](https://github.com/sepo27/servicio/commit/9a27ff3))
