@@ -1,3 +1,7 @@
+## <small>0.12.4 (2027-01-01)</small>
+
+* fix: Move @rapidoc/express into prod dependencies ([fb96270](https://github.com/sepo27/servicio/commit/fb96270))
+
 ## <small>0.12.3 (2026-12-23)</small>
 
 * feat: Update HttpBody to be any ([9de7286](https://github.com/sepo27/servicio/commit/9de7286))
